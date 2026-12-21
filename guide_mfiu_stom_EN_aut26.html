@@ -67,6 +67,14 @@ body { font-family: 'Inter', sans-serif; background: var(--bg-page); min-height:
 .group-table tr:hover td { background: var(--bg-muted); }
 .group-num { font-family: 'Lora', serif; font-size: 15px; font-weight: 600; color: var(--ink); }
 .room-badge { background: var(--bg-muted); border: 1px solid var(--border); padding: 2px 8px; border-radius: 3px; font-size: 12px; font-weight: 500; color: var(--ink-2); }
+.exam-table { width: 100%; border-collapse: collapse; font-size: 13px; margin-top: 8px; }
+.exam-table th { text-align: left; font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.07em; color: var(--ink-3); padding: 8px 10px; border-bottom: 2px solid var(--border); background: var(--bg-muted); }
+.exam-table td { padding: 9px 10px; border-bottom: 1px solid var(--border-light); vertical-align: top; line-height: 1.5; }
+.exam-table tr:last-child td { border-bottom: none; }
+.exam-table tr:hover td { background: var(--bg-muted); }
+.exam-date { font-family: 'Lora', serif; font-size: 15px; font-weight: 600; color: var(--ink); }
+.exam-day { font-size: 11px; color: var(--ink-3); }
+.exam-groups { font-weight: 600; color: var(--ink); font-size: 13px; }
 .av { width: 26px; height: 26px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; font-size: 9px; font-weight: 700; flex-shrink: 0; }
 .t-chip { display: flex; align-items: center; gap: 8px; font-size: 12.5px; color: var(--ink-2); padding: 4px 0; }
 .group-teacher-bar { display: flex; flex-direction: column; gap: 4px; margin-bottom: 16px; padding: 12px 14px; background: var(--bg-muted); border-radius: 8px; border: 1px solid var(--border-light); }
@@ -275,7 +283,27 @@ body { font-family: 'Inter', sans-serif; background: var(--bg-page); min-height:
 
     <!-- EXAM -->
     <div id="exams" class="section" style="display:none;">
-      <div class="sec-header"><div class="sec-title">Exam</div></div>
+      <div class="sec-header"><div class="sec-title">Exam</div><span class="sec-count">13 January 2027</span></div>
+      <p class="rule-title" style="margin-bottom:4px;">Exam schedule</p>
+      <table class="exam-table">
+        <tr><th>Date</th><th>Start</th><th>Groups</th></tr>
+        <tr><td rowspan="3"><div class="exam-date">13.01</div><div class="exam-day">Wednesday</div></td><td class="exam-date">09:00</td><td class="exam-groups">6248ая</td></tr>
+        <tr><td class="exam-date">09:30</td><td class="exam-groups">6249ая, 6250ая</td></tr>
+        <tr><td class="exam-date">10:00</td><td class="exam-groups">6251ая, 6252ая</td></tr>
+      </table>
+      <p class="note" style="margin-top:8px;">The start time of the exam for the group is shown.</p>
+      <div class="rule-block" style="margin-top:14px;"><p class="rule-title">Examiners</p><div class="exam-commission" style="margin-top:0;font-size:13px;line-height:1.6;">Alexandrov D.A., Severina T.G., Haikovich Y.V., Grigoryan A.L., Pupa T.A., Fomenko V.N.</div></div>
+      <div class="divider"></div>
+      <p class="rule-title" style="margin-bottom:4px;">Pre-exam consultation</p>
+      <table class="group-table">
+        <tr><th>Group</th><th>Date</th><th>Time</th><th>Room</th><th>Teacher</th></tr>
+        <tr><td class="group-num">6248ая</td><td>11.01</td><td>10:30–11:50</td><td><span class="room-badge">143</span></td><td>Grigoryan A.L.</td></tr>
+        <tr><td class="group-num">6249ая</td><td>11.01</td><td>9:00–10:20</td><td><span class="room-badge">133</span></td><td>Fomenko V.N.</td></tr>
+        <tr><td class="group-num">6250ая</td><td>11.01</td><td>12:00–13:20</td><td><span class="room-badge">143</span></td><td>Pupa T.A.</td></tr>
+        <tr><td class="group-num">6251ая</td><td>11.01</td><td>10:30–11:50</td><td><span class="room-badge">133</span></td><td>Fomenko V.N.</td></tr>
+        <tr><td class="group-num">6252ая</td><td>11.01</td><td>12:00–13:20</td><td><span class="room-badge">133</span></td><td>Fomenko V.N.</td></tr>
+      </table>
+      <div class="divider"></div>
       <div class="rule-block">
         <p class="rule-title">Admission to Exam</p>
         <div class="rule-item hi">Credit for the previous semester successfully passed</div>
@@ -311,7 +339,6 @@ body { font-family: 'Inter', sans-serif; background: var(--bg-page); min-height:
         <div class="auto-item">All concluding classes (theory and practical) passed on the first attempt in both semesters</div>
         <div class="auto-item">Average score of current certification (colloquiums) — 7.0 or higher</div>
         <div class="auto-item">R<sub>study</sub> for two semesters — 7.0 or higher</div>
-        <div class="auto-item">Student is among the top 20% of the faculty by R<sub>study</sub> over two semesters</div>
         <div style="font-size:12.5px;color:var(--ink-2);font-style:italic;margin-top:12px;padding-top:10px;border-top:1px solid var(--border-light);">Decision is made jointly by examiners and the head of department after the student answers the examination ticket question.</div>
       </div>
     </div>

@@ -280,7 +280,31 @@ body { font-family: 'Inter', sans-serif; background: var(--bg-page); min-height:
 
     <!-- ЭКЗАМЕН -->
     <div id="exams" class="section" style="display:none;">
-      <div class="sec-header"><div class="sec-title">Экзамен</div></div>
+      <div class="sec-header"><div class="sec-title">Экзамен</div><span class="sec-count">15–22 января 2027</span></div>
+      <p class="rule-title" style="margin-bottom:4px;">Расписание экзамена</p>
+      <table class="exam-table">
+        <tr><th>Дата</th><th>Начало</th><th>Группы</th></tr>
+        <tr><td rowspan="2"><div class="exam-date">15.01</div><div class="exam-day">пятница</div></td><td class="exam-date">09:00</td><td class="exam-groups">3201, 3202</td></tr>
+        <tr><td class="exam-date">09:30</td><td class="exam-groups">3203, 3204</td></tr>
+        <tr><td rowspan="2"><div class="exam-date">22.01</div><div class="exam-day">пятница</div></td><td class="exam-date">09:00</td><td class="exam-groups">3205, 3206</td></tr>
+        <tr><td class="exam-date">09:30</td><td class="exam-groups">3207, 3208</td></tr>
+      </table>
+      <p class="note" style="margin-top:8px;">Указано время начала экзамена для группы.</p>
+      <div class="rule-block" style="margin-top:14px;"><p class="rule-title">Экзаменаторы</p><div class="exam-commission" style="margin-top:0;font-size:13px;line-height:1.6;">Семененя И.Н., Переверзев В.А., Александров Д.А., Власенко В.И., Северина Т.Г., Абаимова М.О., Гайкович Ю.В., Голодок Т.П., Григорьян А.Л., Пупа Т.А., Фоменко В.Н., Чабан А.Г.</div></div>
+      <div class="divider"></div>
+      <p class="rule-title" style="margin-bottom:4px;">Консультация перед экзаменом</p>
+      <table class="group-table">
+        <tr><th>Группа</th><th>Дата</th><th>Время</th><th>Каб.</th><th>Преподаватель</th></tr>
+        <tr><td class="group-num">3201</td><td>13.01</td><td>9:00–10:20</td><td><span class="room-badge">130</span></td><td>Эль Сахмарани Л.Х.</td></tr>
+        <tr><td class="group-num">3202</td><td>13.01</td><td>12:00–13:20</td><td><span class="room-badge">130</span></td><td>Водянова В.Д.</td></tr>
+        <tr><td class="group-num">3203</td><td>13.01</td><td>13:30–14:50</td><td><span class="room-badge">130</span></td><td>Печурский А.И.</td></tr>
+        <tr><td class="group-num">3204</td><td>13.01</td><td>10:30–11:50</td><td><span class="room-badge">130</span></td><td>Переверзев В.А.</td></tr>
+        <tr><td class="group-num">3205</td><td>20.01</td><td>9:00–10:20</td><td><span class="room-badge">130</span></td><td>Переверзев В.А.</td></tr>
+        <tr><td class="group-num">3206</td><td>20.01</td><td>10:30–11:50</td><td><span class="room-badge">133</span></td><td>Фоменко В.Н.</td></tr>
+        <tr><td class="group-num">3207</td><td>20.01</td><td>10:30–11:50</td><td><span class="room-badge">143</span></td><td>Эль Сахмарани Л.Х.</td></tr>
+        <tr><td class="group-num">3208</td><td>20.01</td><td>10:30–11:50</td><td><span class="room-badge">130</span></td><td>Переверзев В.А.</td></tr>
+      </table>
+      <div class="divider"></div>
       <div class="rule-block"><p class="rule-title">Допуск к экзамену</p><div class="rule-item hi">Успешно сдан зачёт за предыдущий семестр</div><div class="rule-item hi">Положительная текущая аттестация текущего семестра</div><div class="rule-item hi">Нет неотработанных пропусков занятий и лекций</div><div class="rule-item hi">Предоставлен конспект лекций УСР</div><div class="rule-item hi">Успешно защищены протоколы практических занятий</div></div>
       <div class="rule-block"><p class="rule-title">Форма экзамена · МПФ</p><div class="exam-row"><span class="exam-lbl">Форма</span><span>Устно, без предварительного тестирования</span></div><div class="exam-row"><span class="exam-lbl">Билет</span><span>4 вопроса: 1-й и 2-й — раздел «Механизмы регуляции функций» (теория), 3-й — методы исследования физиологических функций, 4-й — компетентностно-ориентированная ситуационная задача</span></div><div class="exam-row"><span class="exam-lbl">Предъявить</span><span>Заполненный практикум + конспект лекций УСР</span></div></div>
       <div class="divider"></div>
@@ -296,7 +320,6 @@ body { font-family: 'Inter', sans-serif; background: var(--bg-page); min-height:
         <div class="auto-item">Все итоговые занятия (теория и практика) сданы с первой попытки в обоих семестрах</div>
         <div class="auto-item">Средний балл текущей аттестации (среднее за коллоквиумы) — 7,0 и выше</div>
         <div class="auto-item">Рейтинг за два семестра (Р<sub>обуч</sub>) — 7,0 и выше</div>
-        <div class="auto-item">По итогам двух семестров студент вошёл в число 20% лучших на факультете по величине рейтингового балла (Р<sub>обуч</sub>)</div>
         <div style="font-size:12.5px;color:var(--ink-2);font-style:italic;margin-top:12px;padding-top:10px;border-top:1px solid var(--border-light);">Решение принимается экзаменатором и заведующим кафедрой совместно после подготовки ответа на вопрос экзаменационного билета.</div>
       </div>
     </div>

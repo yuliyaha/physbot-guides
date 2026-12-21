@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Exam Schedule · Normal Physiology · Summer 2026</title>
+<title>Exam Schedule · Normal Physiology · Winter 2027</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;600&family=Onest:wght@300;400;500;600&display=swap" rel="stylesheet">
@@ -382,25 +382,25 @@
   <div class="hero">
     <div class="hero-eyebrow">BSMU · Department of Normal Physiology</div>
     <div class="hero-title">Exam Schedule</div>
-    <div class="hero-sub">Normal Physiology · Summer session 2025/2026</div>
+    <div class="hero-sub">Normal Physiology · Winter session 2026/2027</div>
     <div class="hero-chips">
-      <span class="hero-chip">11 June – 26 June</span>
-      <span class="hero-chip">3 dates</span>
-      <span class="hero-chip">10 slots</span>
+      <span class="hero-chip">13 January</span>
+      <span class="hero-chip">1 date</span>
+      <span class="hero-chip">3 slots</span>
     </div>
   </div>
 
   <div class="howto">
     <div class="howto-title">How to read this</div>
     <ul>
-      <li>Tabs at the top — exam dates. Tap a date to see all slots for that day.</li>
       <li>Each card shows the exam time and the groups scheduled for that slot. Tap a card to see the examination commission.</li>
-      <li>Use the search field to find your group quickly — type the number, for example <strong>6219ENG</strong>.</li>
+      <li>Use the search field to find your group quickly — type the number, for example <strong>6248ая</strong>.</li>
+      <li>Only groups studying in English are shown on this page.</li>
     </ul>
   </div>
 
   <div class="search-wrap">
-    <input class="search-input" type="text" id="searchInput" placeholder="🔍 Find your group, e.g. 6219ENG…" autocomplete="off">
+    <input class="search-input" type="text" id="searchInput" placeholder="🔍 Find your group, e.g. 6248ая…" autocomplete="off">
   </div>
 
   <div id="search-panel">
@@ -416,27 +416,16 @@
   </div>
 
   <div class="page-footer">
-    Department of Normal Physiology, BSMU · 2025/2026
+    Department of Normal Physiology, BSMU · 2026/2027
   </div>
 </div>
 
 <script>
 const EXAM_DATA = [
-  {date:"2026-06-11",weekday:"Thursday",slots:[
-    {time:"08:30",groups:["6219ENG","6220ENG"],commission:["Alexandrov D.A.","Severina T.G.","Haikovich Y.V.","Pupa T.A.","Fomenko V.N."]},
-    {time:"09:00",groups:["6228ENG","6229ENG"],commission:["Alexandrov D.A.","Severina T.G.","Haikovich Y.V.","Pupa T.A.","Fomenko V.N."]}
-  ]},
-  {date:"2026-06-16",weekday:"Tuesday",slots:[
-    {time:"09:00",groups:["6211ENG","6212ENG"],commission:["Alexandrov D.A.","Severina T.G.","Haikovich Y.V.","Pupa T.A.","Fomenko V.N."]},
-    {time:"09:30",groups:["6213ENG","6214ENG"],commission:["Alexandrov D.A.","Severina T.G.","Haikovich Y.V.","Pupa T.A.","Fomenko V.N."]},
-    {time:"10:00",groups:["6231ENG","6232ENG"],commission:["Alexandrov D.A.","Severina T.G.","Haikovich Y.V.","Pupa T.A.","Fomenko V.N."]},
-    {time:"10:30",groups:["6233ENG","6234ENG"],commission:["Alexandrov D.A.","Severina T.G.","Haikovich Y.V.","Pupa T.A.","Fomenko V.N."]},
-    {time:"11:00",groups:["6235ENG","6236ENG"],commission:["Alexandrov D.A.","Severina T.G.","Haikovich Y.V.","Pupa T.A.","Fomenko V.N."]}
-  ]},
-  {date:"2026-06-26",weekday:"Friday",slots:[
-    {time:"11:30",groups:["6215ENG","6216ENG"],commission:["Alexandrov D.A.","Severina T.G.","Haikovich Y.V.","Pupa T.A.","Fomenko V.N."]},
-    {time:"12:00",groups:["6217ENG","6218ENG"],commission:["Alexandrov D.A.","Severina T.G.","Haikovich Y.V.","Pupa T.A.","Fomenko V.N."]},
-    {time:"12:30",groups:["6230ENG","6161ENG","6163ENG"],commission:["Alexandrov D.A.","Severina T.G.","Haikovich Y.V.","Pupa T.A.","Fomenko V.N."]}
+  {date:"2027-01-13",weekday:"Wednesday",slots:[
+    {time:"09:00",groups:["6248ая"],commission:["Alexandrov D.A.","Severina T.G.","Haikovich Y.V.","Grigoryan A.L.","Pupa T.A.","Fomenko V.N."]},
+    {time:"09:30",groups:["6249ая","6250ая"],commission:["Alexandrov D.A.","Severina T.G.","Haikovich Y.V.","Grigoryan A.L.","Pupa T.A.","Fomenko V.N."]},
+    {time:"10:00",groups:["6251ая","6252ая"],commission:["Alexandrov D.A.","Severina T.G.","Haikovich Y.V.","Grigoryan A.L.","Pupa T.A.","Fomenko V.N."]}
   ]}
 ];
 
@@ -444,10 +433,6 @@ const MONTH_NAMES = ["","January","February","March","April","May","June","July"
 const SHORT_MONTHS = ["","Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
 const WEEKDAYS_SHORT = {Monday:"Mon",Tuesday:"Tue",Wednesday:"Wed",Thursday:"Thu",Friday:"Fri",Saturday:"Sat",Sunday:"Sun"};
 
-function parseDate(str) {
-  const [y,m,d] = str.split('-').map(Number);
-  return new Date(y,m-1,d);
-}
 function formatDay(str) {
   const [,m,d] = str.split('-').map(Number);
   return `${d} ${SHORT_MONTHS[m]}`;
@@ -457,7 +442,7 @@ function formatDayFull(str) {
   return `${d} ${MONTH_NAMES[m]}`;
 }
 
-function isEng(g) { return /ENG/i.test(g); }
+function isEng(g) { return /ая$/i.test(g); }
 
 function groupTag(g) {
   const cls = isEng(g) ? 'group-tag eng' : 'group-tag';
@@ -468,7 +453,7 @@ function slotCard(slot, idx, dateId) {
   const id = `slot-${dateId}-${idx}`;
   const groups = slot.groups.map(g => groupTag(g)).join(' ');
   const commission = slot.commission.length
-    ? slot.commission.map((name,i) =>
+    ? slot.commission.map(name =>
         `<div class="commission-item">${name}</div>`
       ).join('')
     : '<div class="no-commission">Commission to be confirmed</div>';
@@ -505,7 +490,6 @@ EXAM_DATA.forEach((day, di) => {
   const dayLabel = formatDay(day.date);
   const wdShort = WEEKDAYS_SHORT[day.weekday] || day.weekday;
 
-  // Tab button
   const btn = document.createElement('button');
   btn.className = 'tab-btn' + (di === 0 ? ' active' : '');
   btn.setAttribute('data-tab', dateId);
@@ -513,7 +497,6 @@ EXAM_DATA.forEach((day, di) => {
   btn.onclick = () => switchTab(dateId);
   tabNav.appendChild(btn);
 
-  // Panel
   const groupCount = totalGroups(day);
   const slots = day.slots.map((s,i) => slotCard(s,i,dateId)).join('');
   const panel = document.createElement('div');
@@ -540,7 +523,6 @@ function switchTab(dateId) {
   document.querySelectorAll('.tab-panel').forEach(p => {
     p.classList.toggle('active', p.id === `panel-${dateId}`);
   });
-  // Scroll tab into view
   const activeBtn = document.querySelector(`.tab-btn[data-tab="${dateId}"]`);
   if (activeBtn) activeBtn.scrollIntoView({behavior:'smooth',block:'nearest',inline:'center'});
 }
@@ -552,8 +534,14 @@ const mainContent = document.getElementById('main-content');
 const searchResults = document.getElementById('searchResults');
 const searchResultTitle = document.getElementById('searchResultTitle');
 
+function normQuery(s) {
+  // "6248eng", "6248en", "6248 ая" -> "6248ая"
+  return s.toLowerCase().replace(/\s+/g, '').replace(/(eng|en)$/, 'ая');
+}
+
 searchInput.addEventListener('input', () => {
-  const q = searchInput.value.trim().toLowerCase();
+  const raw = searchInput.value.trim();
+  const q = normQuery(raw);
   if (!q) {
     searchPanel.classList.remove('active');
     mainContent.style.display = '';
@@ -571,8 +559,8 @@ searchInput.addEventListener('input', () => {
   });
 
   if (!found.length) {
-    searchResultTitle.textContent = `No results for "${q}"`;
-    searchResults.innerHTML = '<div style="font-size:13px;color:var(--ink-3);padding:8px 0;">Please check the group number.</div>';
+    searchResultTitle.textContent = `No results for "${raw}"`;
+    searchResults.innerHTML = '<div style="font-size:13px;color:var(--ink-3);padding:8px 0;">Please check the group number. If your group is not listed, ask your teacher or the department.</div>';
     return;
   }
 

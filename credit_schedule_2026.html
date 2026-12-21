@@ -1,0 +1,584 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>График зачётов · Нормальная физиология · Зима 2027</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;600&family=Onest:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #f5f4f0;
+    --bg-muted: #eeece7;
+    --border: #ddd9d0;
+    --border-light: #e8e5de;
+    --ink: #1a1916;
+    --ink-2: #4a4740;
+    --ink-3: #8a8680;
+    --accent: #2d6e4e;
+    --accent-light: #e6f2ec;
+    --accent-muted: #b8d9c8;
+    --tag-eng: #2d5a8e;
+    --tag-eng-bg: #dde8f5;
+    --tag-eng-border: #b8cfe8;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Onest', sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    min-height: 100vh;
+    font-size: 14px;
+    line-height: 1.5;
+  }
+
+  /* ── HERO ── */
+  .hero {
+    background: var(--accent);
+    color: #fff;
+    padding: 28px 20px 24px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: 'Зачёты';
+    position: absolute;
+    right: -12px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-family: 'Lora', serif;
+    font-size: 56px;
+    font-weight: 600;
+    opacity: 0.08;
+    white-space: nowrap;
+    pointer-events: none;
+    letter-spacing: -1px;
+  }
+  .hero-eyebrow {
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    opacity: 0.7;
+    margin-bottom: 6px;
+  }
+  .hero-title {
+    font-family: 'Lora', serif;
+    font-size: 22px;
+    font-weight: 600;
+    margin-bottom: 4px;
+  }
+  .hero-sub {
+    font-size: 13px;
+    opacity: 0.8;
+    margin-bottom: 14px;
+  }
+  .hero-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .hero-chip {
+    background: rgba(255,255,255,0.15);
+    border: 1px solid rgba(255,255,255,0.25);
+    border-radius: 20px;
+    padding: 3px 10px;
+    font-size: 11px;
+    font-weight: 500;
+  }
+
+  /* ── TAB NAV ── */
+  .tab-nav {
+    display: flex;
+    overflow-x: auto;
+    background: #fff;
+    border-bottom: 2px solid var(--border);
+    padding: 0 4px;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+  .tab-nav::-webkit-scrollbar { display: none; }
+
+  .tab-btn {
+    flex-shrink: 0;
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 12px 14px 10px;
+    font-family: 'Onest', sans-serif;
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--ink-3);
+    border-bottom: 3px solid transparent;
+    margin-bottom: -2px;
+    transition: color 0.15s, border-color 0.15s;
+    line-height: 1.3;
+    text-align: center;
+    white-space: nowrap;
+  }
+  .tab-btn .tb-day { font-size: 10px; font-weight: 400; opacity: 0.8; display: block; margin-top: 1px; }
+  .tab-btn:hover { color: var(--accent); }
+  .tab-btn.active {
+    color: var(--accent);
+    border-bottom-color: var(--accent);
+    font-weight: 600;
+  }
+
+  /* ── SEARCH ── */
+  .search-wrap {
+    padding: 10px 16px 0;
+    background: #fff;
+    border-bottom: 1px solid var(--border-light);
+  }
+  .search-input {
+    width: 100%;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 8px 12px;
+    font-family: 'Onest', sans-serif;
+    font-size: 13px;
+    background: var(--bg);
+    color: var(--ink);
+    outline: none;
+    margin-bottom: 10px;
+    transition: border-color 0.15s;
+  }
+  .search-input:focus { border-color: var(--accent); }
+  .search-input::placeholder { color: var(--ink-3); }
+
+  /* ── CONTENT ── */
+  .wrap { max-width: 560px; margin: 0 auto; }
+
+  .tab-panel { display: none; padding: 16px 16px 32px; }
+  .tab-panel.active { display: block; }
+
+  .date-header {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    margin-bottom: 14px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--border);
+  }
+  .date-big {
+    font-family: 'Lora', serif;
+    font-size: 28px;
+    font-weight: 600;
+    color: var(--accent);
+    line-height: 1;
+  }
+  .date-meta { font-size: 13px; color: var(--ink-2); }
+  .date-weekday { font-weight: 500; }
+
+  /* ── SUMMARY BAR ── */
+  .summary-bar {
+    background: var(--accent-light);
+    border: 1px solid var(--accent-muted);
+    border-radius: 8px;
+    padding: 8px 12px;
+    margin-bottom: 12px;
+    font-size: 12px;
+    color: var(--accent);
+    display: flex;
+    gap: 14px;
+    flex-wrap: wrap;
+  }
+  .summary-bar strong { font-weight: 600; }
+
+  /* ── GROUP CARD ── */
+  .group-card {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    margin-bottom: 8px;
+    padding: 12px 14px;
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 0 12px;
+    align-items: start;
+    transition: box-shadow 0.15s;
+  }
+  .group-card:hover { box-shadow: 0 2px 8px rgba(0,0,0,0.07); }
+
+  .gc-time-col {
+    grid-row: span 3;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-width: 52px;
+    padding-top: 2px;
+  }
+  .gc-time {
+    font-family: 'Lora', serif;
+    font-size: 17px;
+    font-weight: 600;
+    color: var(--accent);
+    line-height: 1;
+  }
+  .gc-time-end {
+    font-size: 11px;
+    color: var(--ink-3);
+    margin-top: 2px;
+  }
+
+  .gc-group {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 4px;
+  }
+  .group-badge {
+    background: var(--bg-muted);
+    border: 1px solid var(--border);
+    border-radius: 5px;
+    padding: 2px 8px;
+    font-size: 14px;
+    font-weight: 600;
+    font-family: 'Onest', sans-serif;
+    color: var(--ink);
+  }
+  .group-badge.eng {
+    background: var(--tag-eng-bg);
+    border-color: var(--tag-eng-border);
+    color: var(--tag-eng);
+  }
+
+  .gc-teacher {
+    font-size: 15px;
+    font-weight: 500;
+    color: var(--ink);
+    margin-bottom: 3px;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+  }
+  .gc-teacher::before {
+    content: '👤';
+    font-size: 11px;
+    opacity: 0.7;
+  }
+
+  .gc-room {
+    font-size: 13px;
+    color: var(--ink-3);
+    display: flex;
+    align-items: center;
+    gap: 5px;
+  }
+  .gc-room::before {
+    content: '🚪';
+    font-size: 11px;
+    opacity: 0.7;
+  }
+  .room-badge {
+    background: var(--bg-muted);
+    border-radius: 4px;
+    padding: 1px 6px;
+    font-size: 11px;
+    font-weight: 500;
+    color: var(--ink-2);
+  }
+
+  /* ── SEARCH RESULTS ── */
+  #search-panel { display: none; }
+  #search-panel.active { display: block; }
+  .search-result-wrap { padding: 16px 16px 32px; }
+  .search-result-title {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--ink-3);
+    text-transform: uppercase;
+    letter-spacing: 0.07em;
+    margin-bottom: 10px;
+  }
+
+  /* ── FOOTER ── */
+  .page-footer {
+    padding: 16px;
+    text-align: center;
+    font-size: 11px;
+    color: var(--ink-3);
+    border-top: 1px solid var(--border);
+    margin-top: 8px;
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="hero">
+    <div class="hero-eyebrow">БГМУ · Кафедра нормальной физиологии</div>
+    <div class="hero-title">График зачётов</div>
+    <div class="hero-sub">Лечебный, педиатрический, фармацевтический факультеты и МФИУ · Зимняя сессия 2026/2027</div>
+    <div class="hero-chips">
+      <span class="hero-chip">18 декабря – 8 января</span>
+      <span class="hero-chip" id="chip-dates"></span>
+      <span class="hero-chip" id="chip-groups"></span>
+    </div>
+  </div>
+
+  <div class="search-wrap">
+    <input class="search-input" type="text" id="searchInput"
+      placeholder="🔍 Найти группу, например 1205 или 6217ая…" autocomplete="off">
+  </div>
+
+  <div id="search-panel">
+    <div class="search-result-wrap">
+      <div class="search-result-title" id="searchResultTitle"></div>
+      <div id="searchResults"></div>
+    </div>
+  </div>
+
+  <div id="main-content">
+    <nav class="tab-nav" id="tabNav"></nav>
+    <div id="tabPanels"></div>
+  </div>
+
+  <div class="page-footer">
+    Кафедра нормальной физиологии БГМУ · 2026/2027
+  </div>
+</div>
+
+<script>
+const RAW = [
+  {date:"18.12.2026",weekday:"пятница",group:"8103",fac:"Фарм. · Анатомия и физиология человека",start:"10:45",end:"13:00",room:"143",teacher:"Голодок Т.П."},
+
+  {date:"28.12.2026",weekday:"понедельник",group:"8104",fac:"Фарм. · Анатомия и физиология человека",start:"10:30",end:"12:45",room:"133",teacher:"Абаимова М.О."},
+  {date:"28.12.2026",weekday:"понедельник",group:"1219",fac:"Леч. факультет",start:"11:40",end:"14:40",room:"128",teacher:"Семененя И.Н."},
+  {date:"28.12.2026",weekday:"понедельник",group:"1220",fac:"Леч. факультет",start:"11:40",end:"14:40",room:"142-1",teacher:"Абаимова М.О."},
+  {date:"28.12.2026",weekday:"понедельник",group:"1216",fac:"Леч. факультет",start:"12:10",end:"15:10",room:"133",teacher:"Александров Д.А."},
+  {date:"28.12.2026",weekday:"понедельник",group:"8107",fac:"Фарм. · Анатомия и физиология человека",start:"15:30",end:"17:45",room:"129",teacher:"Юшкевич Ю.Ю."},
+
+  {date:"29.12.2026",weekday:"вторник",group:"1209",fac:"Леч. факультет",start:"8:00",end:"11:00",room:"133",teacher:"Власенко В.И."},
+  {date:"29.12.2026",weekday:"вторник",group:"2204",fac:"Пед. факультет",start:"8:00",end:"11:00",room:"142-1",teacher:"Гайкович Ю.В."},
+  {date:"29.12.2026",weekday:"вторник",group:"2207",fac:"Пед. факультет",start:"8:00",end:"11:00",room:"127",teacher:"Эль Сахмарани Л.Х."},
+  {date:"29.12.2026",weekday:"вторник",group:"2208",fac:"Пед. факультет",start:"8:00",end:"11:00",room:"128",teacher:"Водянова В.Д."},
+  {date:"29.12.2026",weekday:"вторник",group:"2212",fac:"Пед. факультет",start:"8:00",end:"11:00",room:"143",teacher:"Голодок Т.П."},
+  {date:"29.12.2026",weekday:"вторник",group:"6228ая",fac:"МФИУ (ая)",start:"8:00",end:"11:00",room:"142-2",teacher:"Александров Д.А."},
+  {date:"29.12.2026",weekday:"вторник",group:"6229ая",fac:"МФИУ (ая)",start:"8:00",end:"11:00",room:"142-1",teacher:"Гайкович Ю.В."},
+  {date:"29.12.2026",weekday:"вторник",group:"8108",fac:"Фарм. · Анатомия и физиология человека",start:"10:30",end:"12:45",room:"102",teacher:"Печурский А.И."},
+  {date:"29.12.2026",weekday:"вторник",group:"1201",fac:"Леч. факультет",start:"11:30",end:"14:30",room:"142-1",teacher:"Чабан А.Г."},
+  {date:"29.12.2026",weekday:"вторник",group:"1202",fac:"Леч. факультет",start:"11:30",end:"14:30",room:"142-2",teacher:"Пупа Т.А."},
+  {date:"29.12.2026",weekday:"вторник",group:"1206",fac:"Леч. факультет",start:"11:30",end:"14:30",room:"143",teacher:"Голодок Т.П."},
+  {date:"29.12.2026",weekday:"вторник",group:"6217ая",fac:"МФИУ (ая)",start:"11:40",end:"14:40",room:"133",teacher:"Северина Т.Г."},
+  {date:"29.12.2026",weekday:"вторник",group:"6161ая",fac:"Фарм. МФИУ (ая)",start:"12:00",end:"14:15",room:"130",teacher:"Гайкович Ю.В."},
+  {date:"29.12.2026",weekday:"вторник",group:"1213",fac:"Леч. факультет",start:"14:50",end:"17:50",room:"128",teacher:"Семененя И.Н."},
+  {date:"29.12.2026",weekday:"вторник",group:"2201",fac:"Пед. факультет",start:"15:00",end:"18:00",room:"142-1",teacher:"Абаимова М.О."},
+  {date:"29.12.2026",weekday:"вторник",group:"2203",fac:"Пед. факультет",start:"15:00",end:"18:00",room:"142-2",teacher:"Давыдовский А.Г."},
+  {date:"29.12.2026",weekday:"вторник",group:"2205",fac:"Пед. факультет",start:"15:00",end:"18:00",room:"133",teacher:"Северина Т.Г."},
+  {date:"29.12.2026",weekday:"вторник",group:"2206",fac:"Пед. факультет",start:"15:00",end:"18:00",room:"142-1",teacher:"Чабан А.Г."},
+  {date:"29.12.2026",weekday:"вторник",group:"2213",fac:"Пед. факультет",start:"15:00",end:"18:00",room:"143",teacher:"Печурский А.И."},
+  {date:"29.12.2026",weekday:"вторник",group:"2202",fac:"Пед. факультет",start:"15:30",end:"18:30",room:"128",teacher:"Корниенко Е.М.О."},
+
+  {date:"30.12.2026",weekday:"среда",group:"1210",fac:"Леч. факультет",start:"8:00",end:"11:00",room:"142-2",teacher:"Водянова В.Д."},
+  {date:"30.12.2026",weekday:"среда",group:"2209",fac:"Пед. факультет",start:"8:00",end:"11:00",room:"143",teacher:"Сергеев И.А."},
+  {date:"30.12.2026",weekday:"среда",group:"2210",fac:"Пед. факультет",start:"8:00",end:"11:00",room:"133",teacher:"Власенко В.И."},
+  {date:"30.12.2026",weekday:"среда",group:"6201",fac:"МФИУ",start:"8:00",end:"11:00",room:"129",teacher:"Данченко А.Д."},
+  {date:"30.12.2026",weekday:"среда",group:"6227ая",fac:"МФИУ (ая)",start:"8:00",end:"11:00",room:"142-1",teacher:"Гайкович Ю.В."},
+  {date:"30.12.2026",weekday:"среда",group:"8101",fac:"Фарм. · Анатомия и физиология человека",start:"8:00",end:"10:15",room:"128",teacher:"Голодок Т.П."},
+  {date:"30.12.2026",weekday:"среда",group:"2211",fac:"Пед. факультет",start:"11:20",end:"14:20",room:"133",teacher:"Александров Д.А."},
+  {date:"30.12.2026",weekday:"среда",group:"2216",fac:"Пед. факультет",start:"11:20",end:"14:20",room:"143",teacher:"Печурский А.И."},
+  {date:"30.12.2026",weekday:"среда",group:"1218",fac:"Леч. факультет",start:"11:30",end:"14:30",room:"142-1",teacher:"Фоменко В.Н."},
+  {date:"30.12.2026",weekday:"среда",group:"6221ая",fac:"МФИУ (ая)",start:"11:40",end:"14:40",room:"142-1",teacher:"Гайкович Ю.В."},
+  {date:"30.12.2026",weekday:"среда",group:"6224ая",fac:"МФИУ (ая)",start:"11:40",end:"14:40",room:"127",teacher:"Северина Т.Г."},
+  {date:"30.12.2026",weekday:"среда",group:"1208",fac:"Леч. факультет",start:"13:10",end:"16:10",room:"128",teacher:"Семененя И.Н."},
+  {date:"30.12.2026",weekday:"среда",group:"1204",fac:"Леч. факультет",start:"13:50",end:"16:50",room:"142-1",teacher:"Пупа Т.А."},
+  {date:"30.12.2026",weekday:"среда",group:"1215",fac:"Леч. факультет",start:"14:00",end:"17:00",room:"129",teacher:"Водянова В.Д."},
+  {date:"30.12.2026",weekday:"среда",group:"6202",fac:"МФИУ",start:"14:40",end:"17:40",room:"127",teacher:"Водянова В.Д."},
+  {date:"30.12.2026",weekday:"среда",group:"6206",fac:"МФИУ",start:"14:40",end:"17:40",room:"143",teacher:"Абаимова М.О."},
+  {date:"30.12.2026",weekday:"среда",group:"6207",fac:"МФИУ",start:"14:40",end:"17:40",room:"133",teacher:"Печурский А.И."},
+  {date:"30.12.2026",weekday:"среда",group:"6208",fac:"МФИУ",start:"14:40",end:"17:40",room:"130",teacher:"Данченко А.Д."},
+
+  {date:"31.12.2026",weekday:"четверг",group:"1221",fac:"Леч. факультет",start:"8:00",end:"11:00",room:"133",teacher:"Власенко В.И."},
+  {date:"31.12.2026",weekday:"четверг",group:"1222",fac:"Леч. факультет",start:"8:00",end:"11:00",room:"128",teacher:"Водянова В.Д."},
+  {date:"31.12.2026",weekday:"четверг",group:"1225",fac:"Леч. факультет",start:"8:00",end:"11:00",room:"142-2",teacher:"Чабан А.Г."},
+  {date:"31.12.2026",weekday:"четверг",group:"1230",fac:"Леч. факультет",start:"8:00",end:"11:00",room:"142-2",teacher:"Пупа Т.А."},
+  {date:"31.12.2026",weekday:"четверг",group:"6203",fac:"МФИУ",start:"8:00",end:"11:00",room:"129",teacher:"Данченко А.Д."},
+  {date:"31.12.2026",weekday:"четверг",group:"6218ая",fac:"МФИУ (ая)",start:"8:00",end:"11:00",room:"142-1",teacher:"Григорьян А.Л."},
+  {date:"31.12.2026",weekday:"четверг",group:"6219ая",fac:"МФИУ (ая)",start:"8:00",end:"11:00",room:"102",teacher:"Пупа Т.А."},
+  {date:"31.12.2026",weekday:"четверг",group:"8102",fac:"Фарм. · Анатомия и физиология человека",start:"8:00",end:"10:15",room:"143",teacher:"Голодок Т.П."},
+  {date:"31.12.2026",weekday:"четверг",group:"8105",fac:"Фарм. · Анатомия и физиология человека",start:"10:20",end:"12:35",room:"143",teacher:"Водянова В.Д."},
+  {date:"31.12.2026",weekday:"четверг",group:"1226",fac:"Леч. факультет",start:"10:25",end:"13:25",room:"127",teacher:"Пупа Т.А."},
+  {date:"31.12.2026",weekday:"четверг",group:"6232ая",fac:"МФИУ (ая)",start:"11:20",end:"14:20",room:"133",teacher:"Александров Д.А."},
+  {date:"31.12.2026",weekday:"четверг",group:"1203",fac:"Леч. факультет",start:"11:30",end:"14:30",room:"102",teacher:"Данченко А.Д."},
+  {date:"31.12.2026",weekday:"четверг",group:"1205",fac:"Леч. факультет",start:"11:30",end:"14:30",room:"142-2",teacher:"Чабан А.Г."},
+  {date:"31.12.2026",weekday:"четверг",group:"1207",fac:"Леч. факультет",start:"11:30",end:"14:30",room:"142-1",teacher:"Гайкович Ю.В."},
+  {date:"31.12.2026",weekday:"четверг",group:"1217",fac:"Леч. факультет",start:"11:40",end:"14:40",room:"130",teacher:"Абаимова М.О."},
+  {date:"31.12.2026",weekday:"четверг",group:"8106",fac:"Фарм. · Анатомия и физиология человека",start:"13:00",end:"15:15",room:"129",teacher:"Печурский А.И."},
+  {date:"31.12.2026",weekday:"четверг",group:"1214",fac:"Леч. факультет",start:"13:10",end:"16:10",room:"128",teacher:"Семененя И.Н."},
+  {date:"31.12.2026",weekday:"четверг",group:"1227",fac:"Леч. факультет",start:"14:00",end:"17:00",room:"127",teacher:"Водянова В.Д."},
+  {date:"31.12.2026",weekday:"четверг",group:"1229",fac:"Леч. факультет",start:"14:00",end:"17:00",room:"129",teacher:"Абаимова М.О."},
+  {date:"31.12.2026",weekday:"четверг",group:"6209",fac:"МФИУ",start:"14:50",end:"17:50",room:"102",teacher:"Сергеев И.А."},
+  {date:"31.12.2026",weekday:"четверг",group:"6213",fac:"МФИУ",start:"14:50",end:"17:50",room:"142-1",teacher:"Водянова В.Д."},
+  {date:"31.12.2026",weekday:"четверг",group:"6214",fac:"МФИУ",start:"14:50",end:"17:50",room:"130",teacher:"Абаимова М.О."},
+  {date:"31.12.2026",weekday:"четверг",group:"6215",fac:"МФИУ",start:"14:50",end:"17:50",room:"142-2",teacher:"Эль Сахмарани Л.Х."},
+
+  {date:"04.01.2027",weekday:"понедельник",group:"2214",fac:"Пед. факультет",start:"8:00",end:"11:00",room:"127",teacher:"Фоменко В.Н."},
+  {date:"04.01.2027",weekday:"понедельник",group:"2215",fac:"Пед. факультет",start:"8:00",end:"11:00",room:"142-2",teacher:"Григорьян А.Л."},
+  {date:"04.01.2027",weekday:"понедельник",group:"6223ая",fac:"МФИУ (ая)",start:"8:00",end:"11:00",room:"142-1",teacher:"Гайкович Ю.В."},
+  {date:"04.01.2027",weekday:"понедельник",group:"1211",fac:"Леч. факультет",start:"11:20",end:"14:20",room:"128",teacher:"Семененя И.Н."},
+  {date:"04.01.2027",weekday:"понедельник",group:"1212",fac:"Леч. факультет",start:"11:20",end:"14:20",room:"142-1",teacher:"Голодок Т.П."},
+  {date:"04.01.2027",weekday:"понедельник",group:"1223",fac:"Леч. факультет",start:"11:30",end:"14:30",room:"127",teacher:"Фоменко В.Н."},
+  {date:"04.01.2027",weekday:"понедельник",group:"1224",fac:"Леч. факультет",start:"11:30",end:"14:30",room:"142-1",teacher:"Сергеев И.А."},
+  {date:"04.01.2027",weekday:"понедельник",group:"1228",fac:"Леч. факультет",start:"12:10",end:"15:10",room:"130",teacher:"Данченко А.Д."},
+  {date:"04.01.2027",weekday:"понедельник",group:"6222ая",fac:"МФИУ (ая)",start:"12:10",end:"15:10",room:"130",teacher:"Северина Т.Г."},
+  {date:"04.01.2027",weekday:"понедельник",group:"6205",fac:"МФИУ",start:"14:50",end:"17:50",room:"127",teacher:"Сергеев И.А."},
+  {date:"04.01.2027",weekday:"понедельник",group:"6210",fac:"МФИУ",start:"14:50",end:"17:50",room:"142-1",teacher:"Абаимова М.О."},
+  {date:"04.01.2027",weekday:"понедельник",group:"6211",fac:"МФИУ",start:"14:50",end:"17:50",room:"128",teacher:"Водянова В.Д."},
+  {date:"04.01.2027",weekday:"понедельник",group:"6212",fac:"МФИУ",start:"14:50",end:"17:50",room:"142-2",teacher:"Голодок Т.П."},
+
+  {date:"08.01.2027",weekday:"пятница",group:"6204",fac:"МФИУ",start:"8:00",end:"11:00",room:"130",teacher:"Печурский А.И."},
+  {date:"08.01.2027",weekday:"пятница",group:"6225ая",fac:"МФИУ (ая)",start:"11:20",end:"14:20",room:"142-1",teacher:"Пупа Т.А."},
+  {date:"08.01.2027",weekday:"пятница",group:"6226ая",fac:"МФИУ (ая)",start:"11:20",end:"14:20",room:"142-2",teacher:"Северина Т.Г."},
+  {date:"08.01.2027",weekday:"пятница",group:"6220ая",fac:"МФИУ (ая)",start:"13:00",end:"16:00",room:"102",teacher:"Григорьян А.Л."},
+];
+
+const MONTH_NAMES = ["","января","февраля","марта","апреля","мая","июня","июля","августа","сентября","октября","ноября","декабря"];
+const SHORT_MONTHS = ["","янв","фев","мар","апр","май","июн","июл","авг","сен","окт","ноя","дек"];
+const WD_SHORT = {понедельник:"пн",вторник:"вт",среда:"ср",четверг:"чт",пятница:"пт",суббота:"сб",воскресенье:"вс"};
+
+function parseDay(str) { // "09.06.2026"
+  const [d,m,y] = str.split('.').map(Number);
+  return {d,m,y, key: str};
+}
+function formatFull(str) {
+  const {d,m} = parseDay(str);
+  return `${d} ${MONTH_NAMES[m]}`;
+}
+function formatShort(str) {
+  const {d,m} = parseDay(str);
+  return `${d} ${SHORT_MONTHS[m]}`;
+}
+function isEng(g) { return /ая$/i.test(g); }
+
+// Group by date
+const byDate = {};
+const dateOrder = [];
+RAW.forEach(r => {
+  if (!byDate[r.date]) { byDate[r.date] = []; dateOrder.push(r.date); }
+  byDate[r.date].push(r);
+});
+// Sort each date's rows by start_minutes (use start time string)
+Object.values(byDate).forEach(rows => {
+  rows.sort((a,b) => {
+    const toMin = t => { const [h,m] = t.split(':').map(Number); return h*60+m; };
+    return toMin(a.start) - toMin(b.start);
+  });
+});
+
+// Update chips
+document.getElementById('chip-dates').textContent = `${dateOrder.length} дат`;
+document.getElementById('chip-groups').textContent = `${RAW.length} групп`;
+
+function groupCard(row) {
+  const engClass = isEng(row.group) ? ' eng' : '';
+  const rooms = row.room.trim();
+  const teachers = row.teacher.trim();
+  return `
+<div class="group-card">
+  <div class="gc-time-col">
+    <div class="gc-time">${row.start}</div>
+    <div class="gc-time-end">${row.end}</div>
+  </div>
+  <div class="gc-group">
+    <span class="group-badge${engClass}">${row.group}</span><span style="font-size:11px;color:var(--ink-3);">${row.fac}</span>
+  </div>
+  <div class="gc-teacher">${teachers}</div>
+  <div class="gc-room">ауд. <span class="room-badge">${rooms}</span></div>
+</div>`;
+}
+
+const tabNav = document.getElementById('tabNav');
+const tabPanels = document.getElementById('tabPanels');
+
+const _today = new Date(); _today.setHours(0,0,0,0);
+let START = dateOrder.findIndex(d => { const [dd,mm,yy] = d.split('.').map(Number); return new Date(yy, mm-1, dd) >= _today; });
+if (START < 0) START = 0;
+dateOrder.forEach((date, di) => {
+  const rows = byDate[date];
+  const wd = rows[0].weekday;
+  const wdShort = WD_SHORT[wd] || wd;
+
+  // Tab button
+  const btn = document.createElement('button');
+  btn.className = 'tab-btn' + (di === START ? ' active' : '');
+  btn.setAttribute('data-tab', `d${di}`);
+  btn.innerHTML = `<span>${formatShort(date)}</span><span class="tb-day">${wdShort}</span>`;
+  btn.onclick = () => switchTab(`d${di}`);
+  tabNav.appendChild(btn);
+
+  // Panel
+  const panel = document.createElement('div');
+  panel.className = 'tab-panel' + (di === START ? ' active' : '');
+  panel.id = `panel-d${di}`;
+  panel.innerHTML = `
+    <div class="date-header">
+      <div class="date-big">${formatFull(date)}</div>
+      <div class="date-meta"><span class="date-weekday">${wd}</span></div>
+    </div>
+    <div class="summary-bar">
+      <span>Групп: <strong>${rows.length}</strong></span>
+      <span>ая: <strong>${rows.filter(r=>isEng(r.group)).length}</strong></span>
+    </div>
+    ${rows.map(groupCard).join('')}
+  `;
+  tabPanels.appendChild(panel);
+});
+
+function switchTab(id) {
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b.getAttribute('data-tab') === id));
+  document.querySelectorAll('.tab-panel').forEach(p => p.classList.toggle('active', p.id === `panel-${id}`));
+  const btn = document.querySelector(`.tab-btn[data-tab="${id}"]`);
+  if (btn) btn.scrollIntoView({behavior:'smooth',block:'nearest',inline:'center'});
+}
+
+// Search
+const searchInput = document.getElementById('searchInput');
+const searchPanel = document.getElementById('search-panel');
+const mainContent = document.getElementById('main-content');
+const searchResults = document.getElementById('searchResults');
+const searchResultTitle = document.getElementById('searchResultTitle');
+
+searchInput.addEventListener('input', () => {
+  const q = searchInput.value.trim().toLowerCase().replace(/\s+/g,' ').replace(/^(\d{4})\s?(eng|en)$/, '$1ая');
+  if (!q) {
+    searchPanel.classList.remove('active');
+    mainContent.style.display = '';
+    return;
+  }
+  searchPanel.classList.add('active');
+  mainContent.style.display = 'none';
+
+  const found = RAW.filter(r => r.group.toLowerCase().includes(q) || r.teacher.toLowerCase().includes(q) || r.fac.toLowerCase().includes(q));
+
+  if (!found.length) {
+    searchResultTitle.textContent = `По запросу «${q}» ничего не найдено`;
+    searchResults.innerHTML = '<div style="font-size:13px;color:var(--ink-3);padding:8px 0;">Проверьте номер группы или фамилию. У стоматологического факультета и МПФ в зимнюю сессию экзамен — см. расписание экзаменов.</div>';
+    return;
+  }
+
+  searchResultTitle.textContent = `Найдено: ${found.length} ${found.length===1?'запись':'записей'}`;
+  searchResults.innerHTML = found.map(r => {
+    const engClass = isEng(r.group) ? ' eng' : '';
+    return `
+<div class="group-card">
+  <div class="gc-time-col">
+    <div class="gc-time">${r.start}</div>
+    <div class="gc-time-end">${r.end}</div>
+    <div style="font-size:10px;color:var(--ink-3);margin-top:3px;text-align:center;">${formatShort(r.date)}</div>
+  </div>
+  <div class="gc-group">
+    <span class="group-badge${engClass}">${r.group}</span><span style="font-size:11px;color:var(--ink-3);">${r.fac}</span>
+    <span style="font-size:11px;color:var(--ink-3);">${r.weekday}</span>
+  </div>
+  <div class="gc-teacher">${r.teacher}</div>
+  <div class="gc-room">ауд. <span class="room-badge">${r.room}</span></div>
+</div>`;
+  }).join('');
+});
+</script>
+</body>
+</html>

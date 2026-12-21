@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Консультации перед экзаменами · Нормальная физиология · Лето 2026</title>
+<title>Консультации перед экзаменами · Нормальная физиология · Зима 2027</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;600&family=Onest:wght@300;400;500;600&display=swap" rel="stylesheet">
@@ -312,9 +312,9 @@
   <div class="hero">
     <div class="hero-eyebrow">БГМУ · Кафедра нормальной физиологии</div>
     <div class="hero-title">Консультации перед экзаменами</div>
-    <div class="hero-sub">Нормальная физиология · Летняя сессия 2025/2026</div>
+    <div class="hero-sub">Нормальная физиология · Зимняя сессия 2026/2027</div>
     <div class="hero-chips">
-      <span class="hero-chip">9 июня – 24 июня</span>
+      <span class="hero-chip">4 января – 20 января</span>
       <span class="hero-chip" id="chip-dates"></span>
       <span class="hero-chip" id="chip-groups"></span>
     </div>
@@ -322,7 +322,7 @@
 
   <div class="search-wrap">
     <input class="search-input" type="text" id="searchInput"
-      placeholder="🔍 Найти группу, например 1205 или 6211ENG…" autocomplete="off">
+      placeholder="🔍 Найти группу, например 7205 или 6248ая…" autocomplete="off">
   </div>
 
   <div id="search-panel">
@@ -338,115 +338,54 @@
   </div>
 
   <div class="page-footer">
-    Кафедра нормальной физиологии БГМУ · 2025/2026
+    Кафедра нормальной физиологии БГМУ · 2026/2027
   </div>
 </div>
 
 <script>
 const RAW = [
-  {date:"09.06.2026",weekday:"вторник",group:"6209",start:"9:00",end:"10:20",room:"128",teacher:"Семененя И.Н."},
-  {date:"09.06.2026",weekday:"вторник",group:"6221",start:"10:30",end:"11:50",room:"143",teacher:"Фоменко В.Н."},
-  {date:"09.06.2026",weekday:"вторник",group:"6222",start:"10:30",end:"11:50",room:"102",teacher:"Пупа Т.А."},
-  {date:"09.06.2026",weekday:"вторник",group:"6223",start:"10:30",end:"11:50",room:"130",teacher:"Вакансия / Григорьян А.Л."},
-  {date:"09.06.2026",weekday:"вторник",group:"6224",start:"10:30",end:"11:50",room:"128",teacher:"Гаптарь М.И."},
-  {date:"09.06.2026",weekday:"вторник",group:"6225",start:"10:30",end:"11:50",room:"127",teacher:"Абаимова М.О."},
-  {date:"09.06.2026",weekday:"вторник",group:"6219ENG",start:"9:00",end:"10:20",room:"133",teacher:"Гайкович Ю.В."},
-  {date:"09.06.2026",weekday:"вторник",group:"6220ENG",start:"9:00",end:"10:20",room:"143",teacher:"Фоменко В.Н."},
-  {date:"09.06.2026",weekday:"вторник",group:"6228ENG",start:"9:00",end:"10:20",room:"102",teacher:"Пупа Т.А."},
-  {date:"09.06.2026",weekday:"вторник",group:"6229ENG",start:"10:30",end:"11:50",room:"133",teacher:"Александров Д.А."},
+  {date:"04.01.2027",weekday:"понедельник",group:"7201",start:"8:30",end:"9:50",room:"143",teacher:"Сергеев И.А."},
+  {date:"04.01.2027",weekday:"понедельник",group:"7202",start:"10:00",end:"11:20",room:"143",teacher:"Сергеев И.А."},
+  {date:"04.01.2027",weekday:"понедельник",group:"7203",start:"13:20",end:"14:20",room:"143",teacher:"Абаимова М.О."},
+  {date:"04.01.2027",weekday:"понедельник",group:"7204",start:"11:50",end:"13:10",room:"143",teacher:"Абаимова М.О."},
+  {date:"04.01.2027",weekday:"понедельник",group:"7205",start:"12:00",end:"13:20",room:"133",teacher:"Эль Сахмарани Л.Х."},
+  {date:"04.01.2027",weekday:"понедельник",group:"7206",start:"15:30",end:"16:50",room:"102",teacher:"Корниенко Е.М.О."},
+  {date:"04.01.2027",weekday:"понедельник",group:"7207",start:"13:20",end:"14:40",room:"129",teacher:"Водянова В.Д."},
+  {date:"04.01.2027",weekday:"понедельник",group:"7208",start:"12:00",end:"13:20",room:"129",teacher:"Печурский А.И."},
+  {date:"04.01.2027",weekday:"понедельник",group:"6240",start:"13:30",end:"14:50",room:"133",teacher:"Эль Сахмарани Л.Х."},
+  {date:"04.01.2027",weekday:"понедельник",group:"6241",start:"10:40",end:"12:00",room:"133",teacher:"Данченко А.Д."},
+  {date:"04.01.2027",weekday:"понедельник",group:"6242",start:"10:00",end:"11:20",room:"129",teacher:"Водянова В.Д."},
 
-  {date:"12.06.2026",weekday:"пятница",group:"1221",start:"9:00",end:"10:20",room:"143",teacher:"Семененя И.Н."},
-  {date:"12.06.2026",weekday:"пятница",group:"1222",start:"10:30",end:"11:50",room:"143",teacher:"Семененя И.Н."},
-  {date:"12.06.2026",weekday:"пятница",group:"1223",start:"10:30",end:"11:50",room:"133",teacher:"Александров Д.А."},
-  {date:"12.06.2026",weekday:"пятница",group:"1224",start:"9:00",end:"10:20",room:"127",teacher:"Чабан А.Г."},
-  {date:"12.06.2026",weekday:"пятница",group:"1225",start:"9:00",end:"10:20",room:"130",teacher:"Переверзев В.А."},
-  {date:"12.06.2026",weekday:"пятница",group:"1226",start:"9:00",end:"10:20",room:"133",teacher:"Голодок Т.П."},
-  {date:"12.06.2026",weekday:"пятница",group:"1227",start:"12:00",end:"13:20",room:"143",teacher:"Семененя И.Н."},
-  {date:"12.06.2026",weekday:"пятница",group:"1228",start:"10:30",end:"11:50",room:"127",teacher:"Чабан А.Г."},
+  {date:"06.01.2027",weekday:"среда",group:"7209",start:"9:00",end:"10:20",room:"102",teacher:"Чабан А.Г."},
+  {date:"06.01.2027",weekday:"среда",group:"7210",start:"9:00",end:"10:20",room:"143",teacher:"Сергеев И.А."},
+  {date:"06.01.2027",weekday:"среда",group:"7211",start:"10:30",end:"11:50",room:"102",teacher:"Чабан А.Г."},
+  {date:"06.01.2027",weekday:"среда",group:"7212",start:"10:30",end:"11:50",room:"133",teacher:"Фоменко В.Н."},
+  {date:"06.01.2027",weekday:"среда",group:"7213",start:"12:00",end:"13:20",room:"133",teacher:"Пупа Т.А."},
+  {date:"06.01.2027",weekday:"среда",group:"7214",start:"12:00",end:"13:20",room:"102",teacher:"Чабан А.Г."},
+  {date:"06.01.2027",weekday:"среда",group:"7215",start:"9:00",end:"10:20",room:"133",teacher:"Печурский А.И."},
+  {date:"06.01.2027",weekday:"среда",group:"7216",start:"10:30",end:"11:50",room:"143",teacher:"Печурский А.И."},
+  {date:"06.01.2027",weekday:"среда",group:"6243",start:"12:00",end:"13:20",room:"143",teacher:"Эль Сахмарани Л.Х."},
+  {date:"06.01.2027",weekday:"среда",group:"6244",start:"10:30",end:"11:50",room:"130",teacher:"Данченко А.Д."},
+  {date:"06.01.2027",weekday:"среда",group:"6245",start:"13:30",end:"14:50",room:"102",teacher:"Чабан А.Г."},
 
-  {date:"15.06.2026",weekday:"понедельник",group:"6226",start:"9:00",end:"10:20",room:"129",teacher:"Печурский А.И."},
-  {date:"15.06.2026",weekday:"понедельник",group:"6227",start:"9:00",end:"10:20",room:"128",teacher:"Фоменко В.Н."},
-  {date:"15.06.2026",weekday:"понедельник",group:"6211ENG",start:"12:00",end:"13:20",room:"143",teacher:"Гайкович Ю.В."},
-  {date:"15.06.2026",weekday:"понедельник",group:"6212ENG",start:"13:30",end:"14:50",room:"102",teacher:"Пупа Т.А."},
-  {date:"15.06.2026",weekday:"понедельник",group:"6213ENG",start:"12:00",end:"13:20",room:"128",teacher:"Фоменко В.Н."},
-  {date:"15.06.2026",weekday:"понедельник",group:"6214ENG",start:"13:30",end:"14:50",room:"129",teacher:"Северина Т.Г."},
-  {date:"15.06.2026",weekday:"понедельник",group:"6231ENG",start:"13:30",end:"14:50",room:"143",teacher:"Гайкович Ю.В."},
-  {date:"15.06.2026",weekday:"понедельник",group:"6232ENG",start:"13:20",end:"14:40",room:"130",teacher:"Александров Д.А."},
-  {date:"15.06.2026",weekday:"понедельник",group:"6233ENG",start:"15:00",end:"16:20",room:"143",teacher:"Гайкович Ю.В."},
-  {date:"15.06.2026",weekday:"понедельник",group:"6234ENG",start:"14:50",end:"16:10",room:"130",teacher:"Александров Д.А."},
-  {date:"15.06.2026",weekday:"понедельник",group:"6235ENG",start:"13:30",end:"14:50",room:"128",teacher:"Фоменко В.Н."},
-  {date:"15.06.2026",weekday:"понедельник",group:"6236ENG",start:"9:00",end:"10:20",room:"102",teacher:"Григорьян А.Л."},
-  {date:"15.06.2026",weekday:"понедельник",group:"4201",start:"12:00",end:"13:20",room:"102",teacher:"Григорьян А.Л."},
-  {date:"15.06.2026",weekday:"понедельник",group:"6201",start:"10:30",end:"11:50",room:"128",teacher:"Фоменко В.Н."},
-  {date:"15.06.2026",weekday:"понедельник",group:"6202",start:"10:30",end:"11:50",room:"102",teacher:"Григорьян А.Л."},
-  {date:"15.06.2026",weekday:"понедельник",group:"6203",start:"10:30",end:"11:50",room:"128 / 102 / 129",teacher:"Григорьян А.Л. / Печурский А.И. / Фоменко В.Н."},
-  {date:"15.06.2026",weekday:"понедельник",group:"6204",start:"12:00",end:"13:20",room:"129",teacher:"Печурский А.И."},
-  {date:"15.06.2026",weekday:"понедельник",group:"6207",start:"10:30",end:"11:50",room:"129",teacher:"Печурский А.И."},
+  {date:"11.01.2027",weekday:"понедельник",group:"6246",start:"9:00",end:"10:20",room:"102",teacher:"Печурский А.И."},
+  {date:"11.01.2027",weekday:"понедельник",group:"6247",start:"10:30",end:"11:50",room:"102",teacher:"Печурский А.И."},
+  {date:"11.01.2027",weekday:"понедельник",group:"6254",start:"12:00",end:"13:20",room:"102",teacher:"Абаимова М.О."},
+  {date:"11.01.2027",weekday:"понедельник",group:"6248ая",start:"10:30",end:"11:50",room:"143",teacher:"Григорьян А.Л."},
+  {date:"11.01.2027",weekday:"понедельник",group:"6249ая",start:"9:00",end:"10:20",room:"133",teacher:"Фоменко В.Н."},
+  {date:"11.01.2027",weekday:"понедельник",group:"6250ая",start:"12:00",end:"13:20",room:"143",teacher:"Пупа Т.А."},
+  {date:"11.01.2027",weekday:"понедельник",group:"6251ая",start:"10:30",end:"11:50",room:"133",teacher:"Фоменко В.Н."},
+  {date:"11.01.2027",weekday:"понедельник",group:"6252ая",start:"12:00",end:"13:20",room:"133",teacher:"Фоменко В.Н."},
 
-  {date:"16.06.2026",weekday:"вторник",group:"4202",start:"10:30",end:"11:50",room:"143",teacher:"Власенко В.И."},
-  {date:"16.06.2026",weekday:"вторник",group:"4203",start:"9:00",end:"10:20",room:"130 / 143",teacher:"Власенко В.И. / Переверзев В.А."},
-  {date:"16.06.2026",weekday:"вторник",group:"4204",start:"9:00",end:"10:20",room:"143",teacher:"Власенко В.И."},
-  {date:"16.06.2026",weekday:"вторник",group:"6205",start:"9:00",end:"10:20",room:"130",teacher:"Переверзев В.А."},
-  {date:"16.06.2026",weekday:"вторник",group:"6206",start:"10:30",end:"11:50",room:"130",teacher:"Переверзев В.А."},
-  {date:"16.06.2026",weekday:"вторник",group:"6208",start:"10:30",end:"11:50",room:"129",teacher:"Чабан А.Г."},
+  {date:"13.01.2027",weekday:"среда",group:"3201",start:"9:00",end:"10:20",room:"130",teacher:"Эль Сахмарани Л.Х."},
+  {date:"13.01.2027",weekday:"среда",group:"3202",start:"12:00",end:"13:20",room:"130",teacher:"Водянова В.Д."},
+  {date:"13.01.2027",weekday:"среда",group:"3203",start:"13:30",end:"14:50",room:"130",teacher:"Печурский А.И."},
+  {date:"13.01.2027",weekday:"среда",group:"3204",start:"10:30",end:"11:50",room:"130",teacher:"Переверзев В.А."},
 
-  {date:"17.06.2026",weekday:"среда",group:"1201",start:"13:30",end:"14:50",room:"128",teacher:"Семененя И.Н."},
-  {date:"17.06.2026",weekday:"среда",group:"1202",start:"9:00",end:"10:20",room:"102",teacher:"Печурский А.И."},
-  {date:"17.06.2026",weekday:"среда",group:"1203",start:"13:30",end:"14:50",room:"143",teacher:"Власенко В.И."},
-  {date:"17.06.2026",weekday:"среда",group:"1204",start:"13:30",end:"14:50",room:"130",teacher:"Переверзев В.А."},
-  {date:"17.06.2026",weekday:"среда",group:"1205",start:"13:30",end:"14:50",room:"143 / 102",teacher:"Власенко В.И. / Голодок Т.П."},
-  {date:"17.06.2026",weekday:"среда",group:"1206",start:"13:30",end:"14:50",room:"102",teacher:"Голодок Т.П."},
-  {date:"17.06.2026",weekday:"среда",group:"1207",start:"15:00",end:"16:20",room:"128",teacher:"Семененя И.Н."},
-  {date:"17.06.2026",weekday:"среда",group:"1208",start:"15:00",end:"16:20",room:"102",teacher:"Голодок Т.П."},
-
-  {date:"18.06.2026",weekday:"четверг",group:"1209",start:"9:00",end:"10:20",room:"129",teacher:"Чабан А.Г."},
-  {date:"18.06.2026",weekday:"четверг",group:"1210",start:"10:30",end:"11:50",room:"130",teacher:"Переверзев В.А."},
-  {date:"18.06.2026",weekday:"четверг",group:"1211",start:"9:00",end:"10:20",room:"130",teacher:"Переверзев В.А."},
-  {date:"18.06.2026",weekday:"четверг",group:"1212",start:"10:30",end:"11:50",room:"102",teacher:"Григорьян А.Л."},
-  {date:"18.06.2026",weekday:"четверг",group:"1213",start:"10:30",end:"11:50",room:"102 / 130",teacher:"Григорьян А.Л. / Переверзев В.А."},
-  {date:"18.06.2026",weekday:"четверг",group:"1214",start:"9:00",end:"10:20",room:"102 / 133 / 130",teacher:"Григорьян А.Л. / Власенко В.И. / Переверзев В.А."},
-  {date:"18.06.2026",weekday:"четверг",group:"1215",start:"9:00",end:"10:20",room:"133",teacher:"Власенко В.И."},
-  {date:"18.06.2026",weekday:"четверг",group:"1216",start:"10:30",end:"11:50",room:"129",teacher:"Чабан А.Г."},
-
-  {date:"19.06.2026",weekday:"пятница",group:"1217",start:"9:00",end:"10:20",room:"102",teacher:"Данченко А.Д."},
-  {date:"19.06.2026",weekday:"пятница",group:"1218",start:"13:30",end:"14:50",room:"130",teacher:"Переверзев В.А."},
-  {date:"19.06.2026",weekday:"пятница",group:"1219",start:"13:30",end:"14:50",room:"102",teacher:"Голодок Т.П."},
-  {date:"19.06.2026",weekday:"пятница",group:"1220",start:"13:30",end:"14:50",room:"128",teacher:"Семененя И.Н."},
-
-  {date:"22.06.2026",weekday:"понедельник",group:"2201",start:"11:00",end:"12:20",room:"102",teacher:"Гайкович Ю.В."},
-  {date:"22.06.2026",weekday:"понедельник",group:"2202",start:"12:30",end:"13:50",room:"102",teacher:"Северина Т.Г."},
-  {date:"22.06.2026",weekday:"понедельник",group:"2203",start:"9:00",end:"10:20",room:"102",teacher:"Григорьян А.Л."},
-  {date:"22.06.2026",weekday:"понедельник",group:"2204",start:"11:30",end:"12:50",room:"130",teacher:"Голодок Т.П."},
-  {date:"22.06.2026",weekday:"понедельник",group:"2205",start:"11:00",end:"12:20",room:"128",teacher:"Чабан А.Г."},
-  {date:"22.06.2026",weekday:"понедельник",group:"2206",start:"11:00",end:"12:20",room:"127",teacher:"Данченко А.Д."},
-  {date:"22.06.2026",weekday:"понедельник",group:"2207",start:"11:00",end:"12:20",room:"143",teacher:"Власенко В.И."},
-  {date:"22.06.2026",weekday:"понедельник",group:"2208",start:"11:00",end:"12:20",room:"133",teacher:"Пупа Т.А."},
-  {date:"22.06.2026",weekday:"понедельник",group:"2209",start:"11:00",end:"12:20",room:"129",teacher:"Абаимова М.О."},
-  {date:"22.06.2026",weekday:"понедельник",group:"2210",start:"9:00",end:"10:20",room:"129",teacher:"Абаимова М.О."},
-  {date:"22.06.2026",weekday:"понедельник",group:"2211",start:"12:30",end:"13:50",room:"143",teacher:"Александров Д.А."},
-  {date:"22.06.2026",weekday:"понедельник",group:"2212",start:"12:30",end:"13:50",room:"129 / 143",teacher:"Александров Д.А. / Абаимова М.О."},
-
-  {date:"23.06.2026",weekday:"вторник",group:"6161ENG",start:"12:30",end:"13:50",room:"102",teacher:"Гайкович Ю.В."},
-  {date:"23.06.2026",weekday:"вторник",group:"6163ENG",start:"12:30",end:"13:50",room:"133",teacher:"Пупа Т.А."},
-  {date:"23.06.2026",weekday:"вторник",group:"6160",start:"14:00",end:"15:20",room:"102",teacher:"Пупа Т.А."},
-  {date:"23.06.2026",weekday:"вторник",group:"6216ENG",start:"14:00",end:"15:20",room:"133",teacher:"Гайкович Ю.В."},
-
-  {date:"24.06.2026",weekday:"среда",group:"2213",start:"12:00",end:"13:20",room:"129",teacher:"Абаимова М.О."},
-  {date:"24.06.2026",weekday:"среда",group:"2214",start:"13:30",end:"14:50",room:"128 / 129",teacher:"Семененя И.Н. / Абаимова М.О."},
-  {date:"24.06.2026",weekday:"среда",group:"2215",start:"13:30",end:"14:50",room:"128",teacher:"Семененя И.Н."},
-  {date:"24.06.2026",weekday:"среда",group:"2216",start:"13:30",end:"14:50",room:"129",teacher:"Абаимова М.О."},
-  {date:"24.06.2026",weekday:"среда",group:"2217",start:"12:00",end:"13:20",room:"128",teacher:"Семененя И.Н."},
-  {date:"24.06.2026",weekday:"среда",group:"6215ENG",start:"12:30",end:"13:50",room:"102",teacher:"Пупа Т.А."},
-  {date:"24.06.2026",weekday:"среда",group:"6217ENG",start:"14:00",end:"15:20",room:"133",teacher:"Гайкович Ю.В."},
-  {date:"24.06.2026",weekday:"среда",group:"6218ENG",start:"14:00",end:"15:20",room:"127",teacher:"Северина Т.Г."},
-  {date:"24.06.2026",weekday:"среда",group:"6230ENG",start:"12:30",end:"13:50",room:"127",teacher:"Северина Т.Г."},
-  {date:"24.06.2026",weekday:"среда",group:"8101",start:"13:00",end:"14:20",room:"130",teacher:"Фоменко В.Н."},
-  {date:"24.06.2026",weekday:"среда",group:"8102",start:"11:30",end:"12:50",room:"143",teacher:"Голодок Т.П."},
-  {date:"24.06.2026",weekday:"среда",group:"8103",start:"9:00",end:"10:20",room:"129",teacher:"Абаимова М.О."},
-  {date:"24.06.2026",weekday:"среда",group:"8104",start:"12:30",end:"13:50",room:"133",teacher:"Гайкович Ю.В."},
-  {date:"24.06.2026",weekday:"среда",group:"8105",start:"10:30",end:"11:50",room:"129",teacher:"Абаимова М.О."},
-  {date:"24.06.2026",weekday:"среда",group:"8106",start:"13:00",end:"14:20",room:"143",teacher:"Голодок Т.П."},
-  {date:"24.06.2026",weekday:"среда",group:"6162",start:"11:30",end:"12:50",room:"130",teacher:"Юшкевич Ю.Ю."},
+  {date:"20.01.2027",weekday:"среда",group:"3205",start:"9:00",end:"10:20",room:"130",teacher:"Переверзев В.А."},
+  {date:"20.01.2027",weekday:"среда",group:"3206",start:"10:30",end:"11:50",room:"133",teacher:"Фоменко В.Н."},
+  {date:"20.01.2027",weekday:"среда",group:"3207",start:"10:30",end:"11:50",room:"143",teacher:"Эль Сахмарани Л.Х."},
+  {date:"20.01.2027",weekday:"среда",group:"3208",start:"10:30",end:"11:50",room:"130",teacher:"Переверзев В.А."},
 ];
 
 const MONTH_NAMES = ["","января","февраля","марта","апреля","мая","июня","июля","августа","сентября","октября","ноября","декабря"];
@@ -465,7 +404,7 @@ function formatShort(str) {
   const {d,m} = parseDay(str);
   return `${d} ${SHORT_MONTHS[m]}`;
 }
-function isEng(g) { return /ENG/i.test(g); }
+function isEng(g) { return /ая$/i.test(g); }
 
 // Group by date
 const byDate = {};
@@ -531,7 +470,7 @@ dateOrder.forEach((date, di) => {
     </div>
     <div class="summary-bar">
       <span>Групп: <strong>${rows.length}</strong></span>
-      <span>ENG: <strong>${rows.filter(r=>isEng(r.group)).length}</strong></span>
+      <span>ая: <strong>${rows.filter(r=>isEng(r.group)).length}</strong></span>
     </div>
     ${rows.map(groupCard).join('')}
   `;
@@ -553,7 +492,7 @@ const searchResults = document.getElementById('searchResults');
 const searchResultTitle = document.getElementById('searchResultTitle');
 
 searchInput.addEventListener('input', () => {
-  const q = searchInput.value.trim().toLowerCase();
+  const q = searchInput.value.trim().toLowerCase().replace(/\s+/g,' ').replace(/^(\d{4})\s?(eng|en)$/, '$1ая');
   if (!q) {
     searchPanel.classList.remove('active');
     mainContent.style.display = '';

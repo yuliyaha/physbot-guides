@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Pre-Exam Consultations · Normal Physiology · Summer 2026</title>
+<title>Pre-Exam Consultations · Normal Physiology · Winter 2027</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;600&family=Onest:wght@300;400;500;600&display=swap" rel="stylesheet">
@@ -339,9 +339,9 @@
   <div class="hero">
     <div class="hero-eyebrow">BSMU · Department of Normal Physiology</div>
     <div class="hero-title">Pre-Exam Consultations</div>
-    <div class="hero-sub">Normal Physiology · Summer session 2025/2026</div>
+    <div class="hero-sub">Normal Physiology · Winter session 2026/2027</div>
     <div class="hero-chips">
-      <span class="hero-chip">9 June – 24 June</span>
+      <span class="hero-chip">11 January</span>
       <span class="hero-chip" id="chip-dates"></span>
       <span class="hero-chip" id="chip-groups"></span>
     </div>
@@ -352,13 +352,13 @@
     <ul>
       <li>Tabs at the top — consultation dates. Tap a date to see all groups for that day.</li>
       <li>Each card shows time, group, teacher and room.</li>
-      <li>Use the search field to find your group or teacher — type the group number (e.g. <strong>6211ENG</strong>) or surname.</li>
+      <li>Use the search field to find your group or teacher — type the group number (e.g. <strong>6248ая</strong>) or surname.</li>
     </ul>
   </div>
 
   <div class="search-wrap">
     <input class="search-input" type="text" id="searchInput"
-      placeholder="🔍 Find group or teacher, e.g. 6211ENG or Haikovich…" autocomplete="off">
+      placeholder="🔍 Find group or teacher, e.g. 6248ая or Haikovich…" autocomplete="off">
   </div>
 
   <div id="search-panel">
@@ -374,40 +374,17 @@
   </div>
 
   <div class="page-footer">
-    Department of Normal Physiology, BSMU · 2025/2026
+    Department of Normal Physiology, BSMU · 2026/2027
   </div>
 </div>
 
 <script>
 const RAW = [
-  // 09 June (Tuesday) — 4 EN groups
-  {date:"09.06.2026",weekday:"Tuesday",group:"6219ENG",start:"9:00",end:"10:20",room:"133",teacher:"Haikovich Y.V."},
-  {date:"09.06.2026",weekday:"Tuesday",group:"6220ENG",start:"9:00",end:"10:20",room:"143",teacher:"Fomenko V.N."},
-  {date:"09.06.2026",weekday:"Tuesday",group:"6228ENG",start:"9:00",end:"10:20",room:"102",teacher:"Pupa T.A."},
-  {date:"09.06.2026",weekday:"Tuesday",group:"6229ENG",start:"10:30",end:"11:50",room:"133",teacher:"Alexandrov D.A."},
-
-  // 15 June (Monday) — 10 EN groups
-  {date:"15.06.2026",weekday:"Monday",group:"6211ENG",start:"12:00",end:"13:20",room:"143",teacher:"Haikovich Y.V."},
-  {date:"15.06.2026",weekday:"Monday",group:"6212ENG",start:"13:30",end:"14:50",room:"102",teacher:"Pupa T.A."},
-  {date:"15.06.2026",weekday:"Monday",group:"6213ENG",start:"12:00",end:"13:20",room:"128",teacher:"Fomenko V.N."},
-  {date:"15.06.2026",weekday:"Monday",group:"6214ENG",start:"13:30",end:"14:50",room:"129",teacher:"Severina T.G."},
-  {date:"15.06.2026",weekday:"Monday",group:"6231ENG",start:"13:30",end:"14:50",room:"143",teacher:"Haikovich Y.V."},
-  {date:"15.06.2026",weekday:"Monday",group:"6232ENG",start:"13:20",end:"14:40",room:"130",teacher:"Alexandrov D.A."},
-  {date:"15.06.2026",weekday:"Monday",group:"6233ENG",start:"15:00",end:"16:20",room:"143",teacher:"Haikovich Y.V."},
-  {date:"15.06.2026",weekday:"Monday",group:"6234ENG",start:"14:50",end:"16:10",room:"130",teacher:"Alexandrov D.A."},
-  {date:"15.06.2026",weekday:"Monday",group:"6235ENG",start:"13:30",end:"14:50",room:"128",teacher:"Fomenko V.N."},
-  {date:"15.06.2026",weekday:"Monday",group:"6236ENG",start:"9:00",end:"10:20",room:"102",teacher:"Grigoryan A.L."},
-
-  // 23 June (Tuesday) — 3 EN groups
-  {date:"23.06.2026",weekday:"Tuesday",group:"6161ENG",start:"12:30",end:"13:50",room:"102",teacher:"Haikovich Y.V."},
-  {date:"23.06.2026",weekday:"Tuesday",group:"6163ENG",start:"12:30",end:"13:50",room:"133",teacher:"Pupa T.A."},
-  {date:"23.06.2026",weekday:"Tuesday",group:"6216ENG",start:"14:00",end:"15:20",room:"133",teacher:"Haikovich Y.V."},
-
-  // 24 June (Wednesday) — 4 EN groups
-  {date:"24.06.2026",weekday:"Wednesday",group:"6215ENG",start:"12:30",end:"13:50",room:"102",teacher:"Pupa T.A."},
-  {date:"24.06.2026",weekday:"Wednesday",group:"6217ENG",start:"14:00",end:"15:20",room:"133",teacher:"Haikovich Y.V."},
-  {date:"24.06.2026",weekday:"Wednesday",group:"6218ENG",start:"14:00",end:"15:20",room:"127",teacher:"Severina T.G."},
-  {date:"24.06.2026",weekday:"Wednesday",group:"6230ENG",start:"12:30",end:"13:50",room:"127",teacher:"Severina T.G."},
+  {date:"11.01.2027",weekday:"Monday",group:"6248ая",start:"10:30",end:"11:50",room:"143",teacher:"Grigoryan A.L."},
+  {date:"11.01.2027",weekday:"Monday",group:"6249ая",start:"9:00",end:"10:20",room:"133",teacher:"Fomenko V.N."},
+  {date:"11.01.2027",weekday:"Monday",group:"6250ая",start:"12:00",end:"13:20",room:"143",teacher:"Pupa T.A."},
+  {date:"11.01.2027",weekday:"Monday",group:"6251ая",start:"10:30",end:"11:50",room:"133",teacher:"Fomenko V.N."},
+  {date:"11.01.2027",weekday:"Monday",group:"6252ая",start:"12:00",end:"13:20",room:"133",teacher:"Fomenko V.N."},
 ];
 
 const MONTH_NAMES = ["","January","February","March","April","May","June","July","August","September","October","November","December"];
@@ -426,7 +403,7 @@ function formatShort(str) {
   const {d,m} = parseDay(str);
   return `${d} ${SHORT_MONTHS[m]}`;
 }
-function isEng(g) { return /ENG/i.test(g); }
+function isEng(g) { return /ая$/i.test(g); }
 
 // Group by date
 const byDate = {};
@@ -444,7 +421,7 @@ Object.values(byDate).forEach(rows => {
 });
 
 // Update chips
-document.getElementById('chip-dates').textContent = `${dateOrder.length} dates`;
+document.getElementById('chip-dates').textContent = `${dateOrder.length} ${dateOrder.length === 1 ? 'date' : 'dates'}`;
 document.getElementById('chip-groups').textContent = `${RAW.length} groups`;
 
 function groupCard(row) {
@@ -492,7 +469,7 @@ dateOrder.forEach((date, di) => {
     </div>
     <div class="summary-bar">
       <span>Groups: <strong>${rows.length}</strong></span>
-      <span>ENG: <strong>${rows.filter(r=>isEng(r.group)).length}</strong></span>
+      <span>English: <strong>${rows.filter(r=>isEng(r.group)).length}</strong></span>
     </div>
     ${rows.map(groupCard).join('')}
   `;
@@ -514,7 +491,7 @@ const searchResults = document.getElementById('searchResults');
 const searchResultTitle = document.getElementById('searchResultTitle');
 
 searchInput.addEventListener('input', () => {
-  const q = searchInput.value.trim().toLowerCase();
+  const q = searchInput.value.trim().toLowerCase().replace(/\s+/g,' ').replace(/^(\d{4})\s?(eng|en)$/, '$1ая');
   if (!q) {
     searchPanel.classList.remove('active');
     mainContent.style.display = '';
