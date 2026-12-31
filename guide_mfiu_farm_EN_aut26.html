@@ -133,7 +133,7 @@ body { font-family: 'Inter', sans-serif; background: var(--bg-page); min-height:
     <div class="hero-title">Human Anatomy and Physiology</div>
     <div class="hero-sub">Pharmacy (English), 1st year, autumn 2026</div>
     <div class="hero-meta">
-      <span class="meta-chip">18 classes</span>
+      <span class="meta-chip">6161EN: 18 classes</span>
       <span class="meta-chip">3 academic hours / class</span>
       <span class="meta-chip">Credit-test — 120 h / 3 credits</span>
     </div>
@@ -154,9 +154,13 @@ body { font-family: 'Inter', sans-serif; background: var(--bg-page); min-height:
     <div id="schedule" class="section">
       <div class="sec-header">
         <div class="sec-title">Class Topics</div>
-        <span class="sec-count">18 classes · 3 h each</span>
       </div>
-
+      <div class="lec-subnav">
+        <button class="lec-tab active" onclick="showSub('t6161',this)">6161EN</button>
+        <button class="lec-tab" onclick="showSub('t6162',this)">6162EN</button>
+      </div>
+      <div id="t6161" class="lec-panel active">
+      <div class="lec-meta">18 classes · 3 h each</div>
       <div data-num-class="reg" class="topic-row"><div class="t-num reg">1</div><div><div class="t-text">Introduction. The subject and tasks of human anatomy and physiology. Biological basis of human life activity.</div><div class="t-date">01.09 – 04.09</div></div></div>
       <div data-num-class="reg" class="topic-row"><div class="t-num reg">2</div><div><div class="t-text">General concept of tissues. Connective tissues: types, functions. Human skeleton.</div><div class="t-date">07.09 – 11.09</div></div></div>
       <div data-num-class="reg" class="topic-row"><div class="t-num reg">3</div><div><div class="t-text">Homeostasis. Fluid media of the body. Physico-chemical properties of the blood.</div><div class="t-date">14.09 – 18.09</div></div></div>
@@ -175,15 +179,38 @@ body { font-family: 'Inter', sans-serif; background: var(--bg-page); min-height:
       <div data-num-class="reg" class="topic-row"><div class="t-num reg">16</div><div><div class="t-text">Special anatomy and physiology of autonomic nervous system.</div><div class="t-date">14.12 – 18.12</div></div></div>
       <div data-num-class="fin" class="topic-row"><div class="t-num fin">17</div><div><div class="t-text">Concluding class — "Anatomy and physiology of excitable (nervous and muscle) tissues. Special anatomy and physiology of central nervous system and autonomic nervous system" <span class="tag tag-concluding" style="margin-left:8px;">concluding</span></div><div class="t-date">21.12 – 24.12</div></div></div>
       <div data-num-class="fin" class="topic-row"><div class="t-num fin">18</div><div><div class="t-text">Special anatomy and physiology of the central nervous system, its role in movement control. Somatic reflexes. <span class="tag tag-concluding" style="margin-left:8px;">Credit</span></div><div class="t-date">28.12 – 31.12</div></div></div>
+      </div>
+      <div id="t6162" class="lec-panel">
+      <div class="lec-meta">07.12.2026 – 04.02.2027 · by week</div>
+      <div data-num-class="reg" class="topic-row"><div class="t-num reg">1</div><div><div class="t-text"><b>Topic 1.</b> Introduction. The subject and tasks of human anatomy and physiology. Biological basis of human life activity.<br><b>Topic 2.</b> General concept of tissues. Connective tissues: types, functions. Human skeleton.</div><div class="t-date">07.12 – 11.12</div></div></div>
+      <div data-num-class="reg" class="topic-row"><div class="t-num reg">2</div><div><div class="t-text"><b>Topic 2.</b> General concept of tissues. Connective tissues: types, functions. Human skeleton.<br><b>Topic 3.</b> Homeostasis. Fluid media of the body. Physico-chemical properties of the blood.<br><b>Topic 4.</b> Features of structure and physiological functions of erythrocytes. Hematopoiesis. Erythropoiesis. Features of structure and physiological functions of leukocytes. Leukocytopoiesis.</div><div class="t-date">14.12 – 18.12</div></div></div>
+      <div data-num-class="reg" class="topic-row"><div class="t-num reg">3</div><div><div class="t-text"><b>Topic 4.</b> Features of structure and physiological functions of erythrocytes. Hematopoiesis. Erythropoiesis. Features of structure and physiological functions of leukocytes. Leukocytopoiesis.<br><b>Topic 5.</b> Thrombocytes: features of structures and functions. Thrombocytopoiesis. Hemostasis system. Blood type systems.</div><div class="t-date">21.12 – 24.12</div></div></div>
+      <div data-num-class="fin" class="topic-row"><div class="t-num fin">4</div><div><div class="t-text"><b>Topic 6.</b> Concluding class — "Introduction. The subject and tasks of human anatomy and physiology. Tissues, their types. Connective tissues: structure and functions. Blood"<br><b>Topic 7.</b> Epithelial tissues: types, structure features, function. Glandular epithelium, secretion. Glands: types, peculiarities of structure, functions. Skin: peculiarities of structure, functions. <span class="tag tag-concluding" style="margin-left:8px;">concluding</span></div><div class="t-date">28.12 – 31.12</div></div></div>
+      <div data-num-class="reg" class="topic-row"><div class="t-num reg">5</div><div><div class="t-text"><b>Topic 7.</b> Epithelial tissues: types, structure features, function. Glandular epithelium, secretion. Glands: types, peculiarities of structure, functions. Skin: peculiarities of structure, functions.<br><b>Topic 8.</b> Chemical signaling. Morphofunctional organization of endocrine system, anatomy and physiology of hypothalamus, pituitary gland and epiphysis.<br><b>Topic 9.</b> Special anatomy and physiology of endocrine system. Stress.<br><em>Thu 07.01: independent work (MIW).</em></div><div class="t-date">04.01 – 08.01</div></div></div>
+      <div data-num-class="reg" class="topic-row"><div class="t-num reg">6</div><div><div class="t-text"><b>Topic 9.</b> Special anatomy and physiology of endocrine system. Stress.<br><b>Topic 10.</b> Male and female reproductive system.</div><div class="t-date">11.01 – 15.01</div></div></div>
+      <div data-num-class="fin" class="topic-row"><div class="t-num fin">7</div><div><div class="t-text"><b>Topic 11.</b> Concluding class — "Epithelial tissues: structure and functions. Human anatomy and physiology of endocrine system. Male and female reproductive system"<br><b>Topic 12.</b> Electrical signaling. Laws of irritation of excitable tissues. Bioelectrical potentials. Changes of excitability during excitation. <span class="tag tag-concluding" style="margin-left:8px;">concluding</span></div><div class="t-date">18.01 – 22.01</div></div></div>
+      <div data-num-class="reg" class="topic-row"><div class="t-num reg">8</div><div><div class="t-text"><b>Topic 12.</b> Electrical signaling. Laws of irritation of excitable tissues. Bioelectrical potentials. Changes of excitability during excitation.<br><b>Topic 13.</b> Nervous tissue: structure, properties. Excitation conduction in nervous fibres. Synaptic transmission.<br><b>Topic 14.</b> Human anatomy and physiology of muscle tissues, its types. Skeletal, smooth muscle tissues: morphofunctional features (macro- and microstructure, contraction mechanism, regulation of activity).</div><div class="t-date">25.01 – 29.01</div></div></div>
+      <div data-num-class="reg" class="topic-row"><div class="t-num reg">9</div><div><div class="t-text"><b>Topic 14.</b> Human anatomy and physiology of muscle tissues, its types. Skeletal, smooth muscle tissues: morphofunctional features (macro- and microstructure, contraction mechanism, regulation of activity).<br><b>Topic 15.</b> General physiology of central nervous system. Reflex theory. Nervous centres: properties, principles of functioning. Excitation and inhibition in CNS, neurotransmitter mechanisms.</div><div class="t-date">01.02 – 05.02</div></div></div>
+      </div>
     </div>
 
     <!-- GROUPS -->
     <div id="groups" class="section" style="display:none;">
       <div class="sec-header">
         <div class="sec-title">Practical Class Schedule</div>
-        <span class="sec-count">Groups 6161EN</span>
+        <span class="sec-count">Groups 6161EN, 6162EN</span>
       </div>
-      <p style="font-size:13.5px;color:var(--ink-2);padding:20px 0;text-align:center;font-style:italic;">Schedule will be added after classes begin.</p>
+      <table class="group-table">
+        <thead>
+          <tr><th>Group</th><th>Day · Time</th><th>Teacher</th><th>Room</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><span class="group-num">6161EN</span></td><td>Tuesday 12:00–14:15</td><td>Haikovich Y.V.</td><td><span class="room-badge">130</span></td></tr>
+          <tr><td><span class="group-num">6162EN</span></td><td>Monday 11:20–12:45</td><td>Haikovich Y.V.</td><td><span class="room-badge">101</span></td></tr>
+          <tr><td><span class="group-num">6162EN</span></td><td>Thursday 11:10–13:25</td><td>Pupa T.A.</td><td><span class="room-badge">101</span></td></tr>
+        </tbody>
+      </table>
+      <p style="font-size:12px;color:var(--ink-3);margin-top:12px;">* 6162EN: classes run from 07.12.2026 to 04.02.2027.</p>
     </div>
 
     <!-- LECTURES -->
@@ -191,7 +218,40 @@ body { font-family: 'Inter', sans-serif; background: var(--bg-page); min-height:
       <div class="sec-header">
         <div class="sec-title">Lectures</div>
       </div>
-      <p style="font-size:13.5px;color:var(--ink-2);padding:20px 0;text-align:center;font-style:italic;">Lecture schedule will be added after classes begin.</p>
+      <div class="lec-subnav">
+        <button class="lec-tab active" onclick="showSub('l6161',this)">6161EN</button>
+        <button class="lec-tab" onclick="showSub('l6162',this)">6162EN</button>
+      </div>
+      <div id="l6161" class="lec-panel active">
+      <div class="lec-meta">Tuesday · 14:25–15:25 · Lecture hall 130</div>
+      <div class="lec-row"><div class="lec-date"><div class="lec-date-d">01.09</div><div class="lec-date-w">Tue</div></div><div class="lec-body"><div class="lec-teacher">Haikovich Y.V.</div><div class="lec-topic">1. The subject and tasks of human anatomy and physiology. Biological basis of human life activity. Fundamentals of information exchange between the cell and the environment.</div></div></div>
+      <div class="lec-row" style="opacity:0.65;"><div class="lec-date"><div class="lec-date-d">—</div><div class="lec-date-w">MIW</div></div><div class="lec-body"><div class="lec-teacher" style="color:var(--ink-3);">managed independent work</div><div class="lec-topic">2. General concept of tissues. Epithelial tissues: types, peculiarities of structure, functions.</div></div></div>
+      <div class="lec-row" style="opacity:0.65;"><div class="lec-date"><div class="lec-date-d">—</div><div class="lec-date-w">MIW</div></div><div class="lec-body"><div class="lec-teacher" style="color:var(--ink-3);">managed independent work</div><div class="lec-topic">3. Physiology of blood system.</div></div></div>
+      <div class="lec-row"><div class="lec-date"><div class="lec-date-d">08.09</div><div class="lec-date-w">Tue</div></div><div class="lec-body"><div class="lec-teacher">Haikovich Y.V.</div><div class="lec-topic">4. Hemostasis. Blood types.</div></div></div>
+      <div class="lec-row"><div class="lec-date"><div class="lec-date-d">15.09</div><div class="lec-date-w">Tue</div></div><div class="lec-body"><div class="lec-teacher">Haikovich Y.V.</div><div class="lec-topic">5. Endocrine system, physiological role and regulation of hormone formation. Mechanisms of hormonal regulation of physiological functions.</div></div></div>
+      <div class="lec-row"><div class="lec-date"><div class="lec-date-d">22.09</div><div class="lec-date-w">Tue</div></div><div class="lec-body"><div class="lec-teacher">Haikovich Y.V.</div><div class="lec-topic">6. Electrical signaling. Basic laws of excitable tissues response to the stimulus action. Biological potentials. Changes of excitability during excitation.</div></div></div>
+      <div class="lec-row"><div class="lec-date"><div class="lec-date-d">29.09</div><div class="lec-date-w">Tue</div></div><div class="lec-body"><div class="lec-teacher">Haikovich Y.V.</div><div class="lec-topic">7. Structure and functions of peripheral nerves, conduction of excitation along them. Synaptic transmission.</div></div></div>
+      <div class="lec-row"><div class="lec-date"><div class="lec-date-d">06.10</div><div class="lec-date-w">Tue</div></div><div class="lec-body"><div class="lec-teacher">Haikovich Y.V.</div><div class="lec-topic">8. Muscle tissue: types, structure, functions. Skeletal and smooth muscle tissues.</div></div></div>
+      <div class="lec-row"><div class="lec-date"><div class="lec-date-d">13.10</div><div class="lec-date-w">Tue</div></div><div class="lec-body"><div class="lec-teacher">Haikovich Y.V.</div><div class="lec-topic">9. General physiology of central nervous system. Nervous centres. Reflex theory.</div></div></div>
+      <div class="lec-row" style="opacity:0.65;"><div class="lec-date"><div class="lec-date-d">—</div><div class="lec-date-w">MIW</div></div><div class="lec-body"><div class="lec-teacher" style="color:var(--ink-3);">managed independent work</div><div class="lec-topic">10. Special anatomy and physiology of central nervous system.</div></div></div>
+      <div class="lec-row"><div class="lec-date"><div class="lec-date-d">20.10</div><div class="lec-date-w">Tue</div></div><div class="lec-body"><div class="lec-teacher">Haikovich Y.V.</div><div class="lec-topic">11. Autonomic nervous system: structure, functions, mechanisms of control of internal organs work. Autonomic reflexes.</div></div></div>
+      <div class="lec-row" style="opacity:0.65;"><div class="lec-date"><div class="lec-date-d">—</div><div class="lec-date-w">MIW</div></div><div class="lec-body"><div class="lec-teacher" style="color:var(--ink-3);">managed independent work</div><div class="lec-topic">12. Structure and functions of heart and vessels. Cardiac cycle. Concepts of heart automaticity. Regulation of heart activity.</div></div></div>
+      </div>
+      <div id="l6162" class="lec-panel">
+      <div class="lec-meta">Thursday · 8 lectures + 4 MIW</div>
+      <div class="lec-row"><div class="lec-date"><div class="lec-date-d">10.12</div><div class="lec-date-w">Thu</div></div><div class="lec-body"><div class="lec-teacher">Pupa T.A.</div><div class="lec-topic">1. The subject and tasks of human anatomy and physiology. Biological basis of human life activity. Fundamentals of information exchange between the cell and the environment.</div></div></div>
+      <div class="lec-row" style="opacity:0.65;"><div class="lec-date"><div class="lec-date-d">—</div><div class="lec-date-w">MIW</div></div><div class="lec-body"><div class="lec-teacher" style="color:var(--ink-3);">managed independent work</div><div class="lec-topic">2. General concept of tissues. Epithelial tissues: types, peculiarities of structure, functions.</div></div></div>
+      <div class="lec-row" style="opacity:0.65;"><div class="lec-date"><div class="lec-date-d">—</div><div class="lec-date-w">MIW</div></div><div class="lec-body"><div class="lec-teacher" style="color:var(--ink-3);">managed independent work</div><div class="lec-topic">3. Physiology of blood system.</div></div></div>
+      <div class="lec-row"><div class="lec-date"><div class="lec-date-d">17.12</div><div class="lec-date-w">Thu</div></div><div class="lec-body"><div class="lec-teacher">Pupa T.A.</div><div class="lec-topic">4. Hemostasis. Blood types.</div></div></div>
+      <div class="lec-row"><div class="lec-date"><div class="lec-date-d">24.12</div><div class="lec-date-w">Thu</div></div><div class="lec-body"><div class="lec-teacher">Pupa T.A.</div><div class="lec-topic">5. Endocrine system, physiological role and regulation of hormone formation. Mechanisms of hormonal regulation of physiological functions.</div></div></div>
+      <div class="lec-row"><div class="lec-date"><div class="lec-date-d">31.12</div><div class="lec-date-w">Thu</div></div><div class="lec-body"><div class="lec-teacher">Pupa T.A.</div><div class="lec-topic">6. Electrical signaling. Basic laws of excitable tissues response to the stimulus action. Biological potentials. Changes of excitability during excitation.</div></div></div>
+      <div class="lec-row"><div class="lec-date"><div class="lec-date-d">14.01</div><div class="lec-date-w">Thu</div></div><div class="lec-body"><div class="lec-teacher">Pupa T.A.</div><div class="lec-topic">7. Structure and functions of peripheral nerves, conduction of excitation along them. Synaptic transmission.</div></div></div>
+      <div class="lec-row"><div class="lec-date"><div class="lec-date-d">21.01</div><div class="lec-date-w">Thu</div></div><div class="lec-body"><div class="lec-teacher">Pupa T.A.</div><div class="lec-topic">8. Muscle tissue: types, structure, functions. Skeletal and smooth muscle tissues.</div></div></div>
+      <div class="lec-row"><div class="lec-date"><div class="lec-date-d">28.01</div><div class="lec-date-w">Thu</div></div><div class="lec-body"><div class="lec-teacher">Grigoryan A.L.</div><div class="lec-topic">9. General physiology of central nervous system. Nervous centres. Reflex theory.</div></div></div>
+      <div class="lec-row" style="opacity:0.65;"><div class="lec-date"><div class="lec-date-d">—</div><div class="lec-date-w">MIW</div></div><div class="lec-body"><div class="lec-teacher" style="color:var(--ink-3);">managed independent work</div><div class="lec-topic">10. Special anatomy and physiology of central nervous system.</div></div></div>
+      <div class="lec-row"><div class="lec-date"><div class="lec-date-d">04.02</div><div class="lec-date-w">Thu</div></div><div class="lec-body"><div class="lec-teacher">Haikovich Y.V.</div><div class="lec-topic">11. Autonomic nervous system: structure, functions, mechanisms of control of internal organs work. Autonomic reflexes.</div></div></div>
+      <div class="lec-row" style="opacity:0.65;"><div class="lec-date"><div class="lec-date-d">—</div><div class="lec-date-w">MIW</div></div><div class="lec-body"><div class="lec-teacher" style="color:var(--ink-3);">managed independent work</div><div class="lec-topic">12. Structure and functions of heart and vessels. Cardiac cycle. Concepts of heart automaticity. Regulation of heart activity.</div></div></div>
+      </div>
     </div>
 
     <!-- CRITERIA -->
@@ -303,11 +363,10 @@ function show(id, btn) {
   next.style.animation = '';
   btn.classList.add('active');
 }
-function showLec(id, btn) {
-  document.querySelectorAll('.lec-panel').forEach(p => { p.style.display = 'none'; p.classList.remove('active'); });
-  document.querySelectorAll('.lec-tab').forEach(b => b.classList.remove('active'));
-  document.getElementById(id).style.display = 'block';
-  btn.classList.add('active');
+function showSub(id, btn) {
+  const sec = btn.closest('.section');
+  sec.querySelectorAll('.lec-panel').forEach(p => p.classList.toggle('active', p.id === id));
+  sec.querySelectorAll('.lec-tab').forEach(b => b.classList.toggle('active', b === btn));
 }
 
 // Dynamic current week highlight (sat→fri week logic)
@@ -337,6 +396,13 @@ document.addEventListener('DOMContentLoaded', function() {
   var dow = today.getDay();
   if (dow === 6) today.setDate(today.getDate() + 2);
   else if (dow === 0) today.setDate(today.getDate() + 1);
+  var WEEKS_6162 = [
+    ["2026-12-07","2026-12-11"],["2026-12-14","2026-12-18"],["2026-12-21","2026-12-24"],
+    ["2026-12-28","2026-12-31"],["2027-01-04","2027-01-08"],["2027-01-11","2027-01-15"],
+    ["2027-01-18","2027-01-22"],["2027-01-25","2027-01-29"],["2027-02-01","2027-02-05"]
+  ];
+  [['#t6161', WEEKS], ['#t6162', WEEKS_6162]].forEach(function(cfg) {
+  var WEEKS = cfg[1];
   var cur = -1;
   for (var i = 0; i < WEEKS.length; i++) {
     var p0=WEEKS[i][0].split('-'),p1=WEEKS[i][1].split('-');
@@ -345,7 +411,7 @@ document.addEventListener('DOMContentLoaded', function() {
     if (today >= s && today <= e) { cur = i; break; }
   }
   if (cur < 0) return;
-  var rows = document.querySelectorAll('#schedule .topic-row');
+  var rows = document.querySelectorAll(cfg[0] + ' .topic-row');
   rows.forEach(function(row, idx) {
     row.classList.remove('current');
     var num = row.querySelector('.t-num');
@@ -357,6 +423,7 @@ document.addEventListener('DOMContentLoaded', function() {
       var t = row.querySelector('.t-text');
       if (t) { var b = document.createElement('span'); b.className = 'current-badge'; b.textContent = BADGE; t.appendChild(b); }
     }
+  });
   });
 });
 </script>
